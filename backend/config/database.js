@@ -1,42 +1,28 @@
-const mysql = require('mysql2');
+const mongoose = require('mongoose');
 require('dotenv').config();
 
-// Prefer explicit DB_* vars, then fall back to popular managed provider envs (Railway, etc.)
-const DB_HOST = process.env.DB_HOST || process.env.MYSQLHOST || 'localhost';
-const DB_USER = process.env.DB_USER || process.env.MYSQLUSER || 'root';
-const DB_PASSWORD = process.env.DB_PASSWORD || process.env.MYSQLPASSWORD || '';
-const DB_NAME = process.env.DB_NAME || process.env.MYSQLDATABASE || 'exam_practice_db';
-const DB_PORT = Number(process.env.DB_PORT || process.env.MYSQLPORT || 3306);
+// Use provided connection string if present, otherwise fall back to env vars
+// Expected to include credentials and host. We'll set the DB name via options or the URI.
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI || '';
+const DB_NAME = process.env.DB_NAME || process.env.MONGO_DB_NAME || 'practice_site';
 
-// Create connection pool
-const pool = mysql.createPool({
-  host: DB_HOST,
-  user: DB_USER,
-  password: DB_PASSWORD,
-  database: DB_NAME,
-  port: DB_PORT,
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0
-});
+if (!MONGO_URI) {
+  console.error('❌ No MongoDB connection string provided. Set MONGO_URI or MONGODB_URI.');
+} else {
+  const uriWithDb = MONGO_URI.includes('?') || MONGO_URI.match(/\/[\w-]+$/)
+    ? MONGO_URI
+    : `${MONGO_URI}/${DB_NAME}`;
 
-// Get promise-based pool
-const promisePool = pool.promise();
+  mongoose.connect(uriWithDb, {
+    dbName: DB_NAME,
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+  }).then(() => {
+    console.log('✅ MongoDB connected successfully');
+  }).catch(err => {
+    console.error('❌ MongoDB connection error:', err.message);
+  });
+}
 
-// Test connection
-pool.getConnection((err, connection) => {
-  if (err) {
-    console.error('❌ Database connection failed:', err.message);
-    if (err.code === 'ECONNREFUSED') {
-      console.error('💡 Ensure your MySQL instance is reachable at', `${DB_HOST}:${DB_PORT}`);
-    }
-    if (err.code === 'ER_BAD_DB_ERROR') {
-      console.error('💡 Database does not exist. Run: npm run db:init');
-    }
-  } else {
-    console.log('✅ Database connected successfully');
-    connection.release();
-  }
-});
-
-module.exports = { pool, promisePool };
+// Export mongoose to be used for models in controllers
+module.exports = mongoose;
