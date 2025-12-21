@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { validationResult } = require('express-validator');
-const { promisePool } = require('../config/database');
+const User = require('../models/User');
 
 // Generate JWT token
 const generateToken = (user) => {
@@ -24,28 +24,20 @@ exports.register = async (req, res) => {
     const { email, password } = req.body;
 
     // Check if user already exists
-    const [existingUsers] = await promisePool.query(
-      'SELECT id FROM users WHERE email = ?',
-      [email]
-    );
-
-    if (existingUsers.length > 0) {
+    // Check if user already exists
+    const existingUser = await User.findOne({ email }).lean();
+    if (existingUser) {
       return res.status(400).json({ error: 'Email already registered' });
     }
 
-    // Hash password
+    // Hash password and create user
     const passwordHash = await bcrypt.hash(password, 10);
-
-    // Create user
-    const [result] = await promisePool.query(
-      'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)',
-      [email, passwordHash, 'user']
-    );
+    const created = await User.create({ email, password_hash: passwordHash, role: 'user' });
 
     const user = {
-      id: result.insertId,
-      email,
-      role: 'user'
+      id: created._id,
+      email: created.email,
+      role: created.role
     };
 
     // Generate token
@@ -78,16 +70,8 @@ exports.login = async (req, res) => {
     const { email, password } = req.body;
 
     // Find user
-    const [users] = await promisePool.query(
-      'SELECT id, email, password_hash, role FROM users WHERE email = ?',
-      [email]
-    );
-
-    if (users.length === 0) {
-      return res.status(401).json({ error: 'Invalid email or password' });
-    }
-
-    const user = users[0];
+    const user = await User.findOne({ email }).lean();
+    if (!user) return res.status(401).json({ error: 'Invalid email or password' });
 
     // Check password
     const isValidPassword = await bcrypt.compare(password, user.password_hash);
@@ -133,16 +117,9 @@ exports.googleAuth = async (req, res) => {
 // Get current user
 exports.getCurrentUser = async (req, res) => {
   try {
-    const [users] = await promisePool.query(
-      'SELECT id, email, role, created_at FROM users WHERE id = ?',
-      [req.user.id]
-    );
-
-    if (users.length === 0) {
-      return res.status(404).json({ error: 'User not found' });
-    }
-
-    res.json({ user: users[0] });
+    const user = await User.findById(req.user.id, 'email role created_at').lean();
+    if (!user) return res.status(404).json({ error: 'User not found' });
+    res.json({ user });
   } catch (error) {
     console.error('Get current user error:', error);
     res.status(500).json({ error: 'Failed to get user information' });
