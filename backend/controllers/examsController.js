@@ -1,89 +1,68 @@
-const { promisePool } = require('../config/database');
+const mongoose = require('mongoose');
+const Exam = require('../models/Exam');
+const Question = require('../models/Question');
+const CaseStudy = require('../models/CaseStudy');
+const Option = require('../models/Option');
+const Attempt = require('../models/Attempt');
+const HotspotArea = require('../models/HotspotArea');
 
-// Helper function to shuffle array using Fisher-Yates algorithm
+// Helper: Fisher-Yates shuffle
 function shuffleArray(array) {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
+  const a = Array.isArray(array) ? [...array] : [];
+  for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return shuffled;
+  return a;
 }
 
-// Helper function to select and shuffle questions for an attempt
-async function selectQuestionsForAttempt(connection, examId, attemptId) {
-  try {
-    // Get all available questions for the exam (include type for option shuffling decisions)
-    const [allQuestions] = await connection.query(
-      'SELECT id, question_type FROM questions WHERE exam_id = ?',
-      [examId]
-    );
-    
-    if (allQuestions.length === 0) {
-      throw new Error('No questions found for this exam');
+// Select and store questions for an attempt (uses Attempt document)
+async function selectQuestionsForAttempt(examId, attemptId) {
+  // Retrieve available questions
+  const allQuestions = await Question.find({ exam_id: examId }).select('_id question_type').lean();
+  if (!allQuestions || allQuestions.length === 0) throw new Error('No questions found for this exam');
+
+  const total = allQuestions.length;
+  const lower = Math.min(40, total);
+  const upper = Math.min(60, total);
+  const targetCount = lower <= upper ? Math.floor(Math.random() * (upper - lower + 1)) + lower : total;
+
+  const shuffled = shuffleArray(allQuestions);
+  const selected = shuffled.slice(0, targetCount);
+
+  // Build attempt questions array
+  const attemptQuestions = [];
+  for (let i = 0; i < selected.length; i++) {
+    const q = selected[i];
+    let optionsOrder = [];
+
+    if (q.question_type !== 'hotspot') {
+      const optionRows = await Option.find({ question_id: q._id }).sort({ order_index: 1 }).select('_id').lean();
+      const optionIds = optionRows.map(o => o._id.toString());
+      optionsOrder = shuffleArray(optionIds);
     }
-    
-    console.log(`📊 Found ${allQuestions.length} total questions for exam ${examId}`);
-    
-    // Determine random number of questions between 40 and 60 (inclusive), capped by availability
-    const lower = Math.min(40, allQuestions.length);
-    const upper = Math.min(60, allQuestions.length);
-    const targetCount = Math.floor(Math.random() * (upper - lower + 1)) + lower;
-    
-    // Shuffle all questions
-    const shuffledQuestions = shuffleArray(allQuestions);
-    
-    // Select targetCount questions
-    const selectedQuestions = shuffledQuestions.slice(0, targetCount);
-    
-    console.log(`🎲 Selected ${selectedQuestions.length} questions for attempt ${attemptId}`);
-    
-    // For each selected question, compute a shuffled options order (for non-hotspot types) and save
-    for (let i = 0; i < selectedQuestions.length; i++) {
-      const q = selectedQuestions[i];
-      let optionsOrder = null;
-      
-      if (q.question_type !== 'hotspot') {
-        // Get option IDs in canonical order, then shuffle deterministically for this attempt
-        const [optionRows] = await connection.query(
-          'SELECT id FROM options WHERE question_id = ? ORDER BY order_index',
-          [q.id]
-        );
-        const optionIds = optionRows.map(o => o.id);
-        optionsOrder = JSON.stringify(shuffleArray(optionIds));
-      }
-      
-      // Insert with stored options order
-      await connection.query(
-        'INSERT INTO attempt_questions (attempt_id, question_id, question_order, options_order) VALUES (?, ?, ?, ?)',
-        [attemptId, q.id, i + 1, optionsOrder]
-      );
-    }
-    
-    return selectedQuestions.length;
-  } catch (error) {
-    console.error('Error selecting questions for attempt:', error);
-    throw error;
+
+    attemptQuestions.push({
+      question_id: q._id,
+      question_order: i + 1,
+      options_order: optionsOrder
+    });
   }
+
+  // Save to Attempt (replace questions array)
+  await Attempt.findByIdAndUpdate(attemptId, { $set: { questions: attemptQuestions } });
+
+  return selected.length;
 }
 
 // Get all exams
 exports.getAllExams = async (req, res) => {
   try {
     const { path } = req.query;
+    const filter = {};
+    if (path) filter.path = path;
 
-    let query = 'SELECT id, code, title, description, path, time_limit_minutes, passing_score, total_questions FROM exams';
-    const params = [];
-
-    if (path) {
-      query += ' WHERE path = ?';
-      params.push(path);
-    }
-
-    query += ' ORDER BY code';
-
-    const [exams] = await promisePool.query(query, params);
-
+    const exams = await Exam.find(filter).sort({ code: 1 }).lean();
     res.json({ exams });
   } catch (error) {
     console.error('Get exams error:', error);
@@ -95,29 +74,12 @@ exports.getAllExams = async (req, res) => {
 exports.getExamDetails = async (req, res) => {
   try {
     const { examId } = req.params;
+    const exam = await Exam.findById(examId).lean();
+    if (!exam) return res.status(404).json({ error: 'Exam not found' });
 
-    // Get exam
-    const [exams] = await promisePool.query(
-      'SELECT * FROM exams WHERE id = ?',
-      [examId]
-    );
+    const caseStudies = await CaseStudy.find({ exam_id: examId }).sort({ order_index: 1 }).lean();
 
-    if (exams.length === 0) {
-      return res.status(404).json({ error: 'Exam not found' });
-    }
-
-    const exam = exams[0];
-
-    // Get case studies for this exam
-    const [caseStudies] = await promisePool.query(
-      'SELECT id, title, scenario_text, order_index FROM case_studies WHERE exam_id = ? ORDER BY order_index',
-      [examId]
-    );
-
-    res.json({
-      exam,
-      case_studies: caseStudies
-    });
+    res.json({ exam, case_studies: caseStudies });
   } catch (error) {
     console.error('Get exam details error:', error);
     res.status(500).json({ error: 'Failed to fetch exam details' });
@@ -126,130 +88,65 @@ exports.getExamDetails = async (req, res) => {
 
 // Start new exam attempt
 exports.startExam = async (req, res) => {
-  const connection = await promisePool.getConnection();
-  
   try {
     const { examId } = req.params;
     const userId = req.user.id;
 
-    await connection.beginTransaction();
+    const exam = await Exam.findById(examId).lean();
+    if (!exam) return res.status(404).json({ error: 'Exam not found' });
 
-    // Check if exam exists
-    const [exams] = await connection.query(
-      'SELECT id, time_limit_minutes FROM exams WHERE id = ?',
-      [examId]
-    );
+    // Create attempt document
+    const attempt = await Attempt.create({ user_id: userId, exam_id: examId, start_time: new Date(), completed: false, questions: [] });
 
-    if (exams.length === 0) {
-      await connection.rollback();
-      return res.status(404).json({ error: 'Exam not found' });
-    }
+    // Select and store questions
+    await selectQuestionsForAttempt(examId, attempt._id);
 
-    const exam = exams[0];
+    // Load populated attempt questions with details
+    const updatedAttempt = await Attempt.findById(attempt._id).lean();
+    const questionsOut = [];
 
-    // Create new attempt
-    const [attemptResult] = await connection.query(
-      'INSERT INTO attempts (user_id, exam_id, start_time, completed) VALUES (?, ?, NOW(), FALSE)',
-      [userId, examId]
-    );
+    for (const aq of updatedAttempt.questions) {
+      const q = await Question.findById(aq.question_id).lean();
+      if (!q) continue;
 
-    const attemptId = attemptResult.insertId;
+      const out = {
+        id: q._id,
+        text: q.text,
+        question_type: q.question_type,
+        question_order: aq.question_order,
+        options_order: aq.options_order,
+        case_study_id: q.case_study_id || null
+      };
 
-    // Select and shuffle questions for this attempt (random 40-60 or capped by availability)
-    await selectQuestionsForAttempt(connection, examId, attemptId);
-
-    // Get the shuffled questions for this attempt with their details
-    const [questions] = await connection.query(
-      `SELECT 
-        q.id,
-        q.text,
-        q.question_type,
-        aq.question_order,
-        aq.options_order,
-        q.case_study_id,
-        cs.title as case_study_title,
-        cs.scenario_text as case_study_scenario
-      FROM attempt_questions aq
-      JOIN questions q ON aq.question_id = q.id
-      LEFT JOIN case_studies cs ON q.case_study_id = cs.id
-      WHERE aq.attempt_id = ?
-      ORDER BY aq.question_order`,
-      [attemptId]
-    );
-
-    // Get options/data for each question based on question type
-    for (let question of questions) {
-      if (question.question_type === 'hotspot') {
-        // Get hotspot data
-        const [hotspotData] = await connection.query(
-          'SELECT image_url, image_width, image_height, instructions FROM hotspot_data WHERE question_id = ?',
-          [question.id]
-        );
-        
-        // Get hotspot areas (hide is_correct field for exam)
-        const [hotspotAreas] = await connection.query(
-          'SELECT id, area_type, coordinates, label FROM hotspot_areas WHERE question_id = ? ORDER BY id',
-          [question.id]
-        );
-        
-        // Parse coordinates JSON
-        const areas = hotspotAreas.map(area => ({
-          ...area,
-          coordinates: JSON.parse(area.coordinates)
-        }));
-        
-        question.hotspot_data = hotspotData[0] || null;
-        question.hotspot_areas = areas;
+      if (q.question_type === 'hotspot') {
+        out.hotspot_data = q.hotspot_data || null;
+        const areas = await HotspotArea.find({ question_id: q._id }).sort({ _id: 1 }).lean();
+        out.hotspot_areas = areas.map(a => ({ ...a, coordinates: a.coordinates }));
       } else {
-        // Get traditional options (hide is_correct field)
-        const [options] = await connection.query(
-          'SELECT id, text, order_index FROM options WHERE question_id = ? ORDER BY order_index',
-          [question.id]
-        );
-        // If options_order is stored for this attempt, enforce that order for consistency
-        if (question.options_order) {
-          const order = JSON.parse(question.options_order);
-          const optionMap = new Map(options.map(o => [o.id, o]));
-          question.options = order
-            .map(id => optionMap.get(id))
-            .filter(Boolean);
+        const options = await Option.find({ question_id: q._id }).sort({ order_index: 1 }).select('_id text order_index').lean();
+        if (aq.options_order && aq.options_order.length > 0) {
+          const optionMap = new Map(options.map(o => [o._id.toString(), o]));
+          out.options = aq.options_order.map(id => optionMap.get(id)).filter(Boolean);
         } else {
-          // Fallback: shuffle options at runtime
-          question.options = shuffleArray(options);
+          out.options = shuffleArray(options);
         }
       }
 
-      // Group case study info
-      if (question.case_study_id) {
-        question.case_study = {
-          id: question.case_study_id,
-          title: question.case_study_title,
-          scenario_text: question.case_study_scenario
-        };
-        delete question.case_study_id;
-        delete question.case_study_title;
-        delete question.case_study_scenario;
+      if (q.case_study_id) {
+        const cs = await CaseStudy.findById(q.case_study_id).lean();
+        out.case_study = cs ? { id: cs._id, title: cs.title, scenario_text: cs.scenario_text } : null;
       }
+
+      questionsOut.push(out);
     }
 
-    await connection.commit();
-
-    console.log(`🎯 Started exam ${examId} for user ${userId} with ${questions.length} questions`);
-
     res.json({
-      attempt: {
-        id: attemptId,
-        time_limit_minutes: exam.time_limit_minutes,
-        total_questions: questions.length
-      },
-      questions
+      attempt: { id: attempt._id, time_limit_minutes: exam.time_limit_minutes, total_questions: questionsOut.length },
+      questions: questionsOut
     });
   } catch (error) {
-    await connection.rollback();
     console.error('Start exam error:', error);
     res.status(500).json({ error: 'Failed to start exam' });
-  } finally {
-    connection.release();
   }
 };
 
@@ -260,91 +157,46 @@ exports.getExamQuestions = async (req, res) => {
     const { attempt_id } = req.query;
     const userId = req.user.id;
 
-    // Verify the attempt belongs to the user
-    const [attempts] = await promisePool.query(
-      'SELECT id FROM attempts WHERE id = ? AND user_id = ? AND exam_id = ?',
-      [attempt_id, userId, examId]
-    );
+    const attempt = await Attempt.findOne({ _id: attempt_id, user_id: userId, exam_id: examId }).lean();
+    if (!attempt) return res.status(404).json({ error: 'Attempt not found' });
 
-    if (attempts.length === 0) {
-      return res.status(404).json({ error: 'Attempt not found' });
-    }
+    const questionsOut = [];
+    for (const aq of attempt.questions.sort((a,b) => a.question_order - b.question_order)) {
+      const q = await Question.findById(aq.question_id).lean();
+      if (!q) continue;
 
-    // Get the shuffled questions for this specific attempt
-    const [questions] = await promisePool.query(
-      `SELECT 
-        q.id,
-        q.text,
-        q.question_type,
-        aq.question_order,
-        aq.options_order,
-        q.case_study_id,
-        cs.title as case_study_title,
-        cs.scenario_text as case_study_scenario
-      FROM attempt_questions aq
-      JOIN questions q ON aq.question_id = q.id
-      LEFT JOIN case_studies cs ON q.case_study_id = cs.id
-      WHERE aq.attempt_id = ?
-      ORDER BY aq.question_order`,
-      [attempt_id]
-    );
+      const out = {
+        id: q._id,
+        text: q.text,
+        question_type: q.question_type,
+        question_order: aq.question_order,
+        options_order: aq.options_order,
+        case_study_id: q.case_study_id || null
+      };
 
-    // Get options/data for each question based on question type
-    for (let question of questions) {
-      if (question.question_type === 'hotspot') {
-        // Get hotspot data
-        const [hotspotData] = await promisePool.query(
-          'SELECT image_url, image_width, image_height, instructions FROM hotspot_data WHERE question_id = ?',
-          [question.id]
-        );
-        
-        // Get hotspot areas (hide is_correct field for exam)
-        const [hotspotAreas] = await promisePool.query(
-          'SELECT id, area_type, coordinates, label FROM hotspot_areas WHERE question_id = ? ORDER BY id',
-          [question.id]
-        );
-        
-        // Parse coordinates JSON
-        const areas = hotspotAreas.map(area => ({
-          ...area,
-          coordinates: JSON.parse(area.coordinates)
-        }));
-        
-        question.hotspot_data = hotspotData[0] || null;
-        question.hotspot_areas = areas;
+      if (q.question_type === 'hotspot') {
+        out.hotspot_data = q.hotspot_data || null;
+        const areas = await HotspotArea.find({ question_id: q._id }).sort({ _id: 1 }).lean();
+        out.hotspot_areas = areas.map(a => ({ ...a, coordinates: a.coordinates }));
       } else {
-        // Get traditional options (hide is_correct field)
-        const [options] = await promisePool.query(
-          'SELECT id, text, order_index FROM options WHERE question_id = ? ORDER BY order_index',
-          [question.id]
-        );
-        if (question.options_order) {
-          const order = JSON.parse(question.options_order);
-          const optionMap = new Map(options.map(o => [o.id, o]));
-          question.options = order
-            .map(id => optionMap.get(id))
-            .filter(Boolean);
+        const options = await Option.find({ question_id: q._id }).sort({ order_index: 1 }).select('_id text order_index').lean();
+        if (aq.options_order && aq.options_order.length > 0) {
+          const optionMap = new Map(options.map(o => [o._id.toString(), o]));
+          out.options = aq.options_order.map(id => optionMap.get(id)).filter(Boolean);
         } else {
-          question.options = shuffleArray(options);
+          out.options = shuffleArray(options);
         }
       }
 
-      // Group case study info
-      if (question.case_study_id) {
-        question.case_study = {
-          id: question.case_study_id,
-          title: question.case_study_title,
-          scenario_text: question.case_study_scenario
-        };
-        delete question.case_study_id;
-        delete question.case_study_title;
-        delete question.case_study_scenario;
+      if (q.case_study_id) {
+        const cs = await CaseStudy.findById(q.case_study_id).lean();
+        out.case_study = cs ? { id: cs._id, title: cs.title, scenario_text: cs.scenario_text } : null;
       }
+
+      questionsOut.push(out);
     }
 
-    console.log(`📖 Retrieved ${questions.length} questions for attempt ${attempt_id}`);
-
-    res.json({ questions });
+    res.json({ questions: questionsOut });
   } catch (error) {
     console.error('Get exam questions error:', error);
     res.status(500).json({ error: 'Failed to fetch questions' });
