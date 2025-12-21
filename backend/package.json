@@ -8,6 +8,7 @@
     "dev": "nodemon server.js",
     "db:init": "node scripts/initDatabase.js",
     "db:seed": "node scripts/seedDatabase.js",
+    "db:seed-mongo": "node scripts/seedMongo.js",
     "generate:template": "node scripts/generateTemplate.js",
     "test:shuffle": "node scripts/testQuestionShuffling.js",
     "test:registration": "node scripts/testRegistration.js",
