@@ -1,0 +1,849 @@
+{
+  "exam": {
+    "code": "AZ-104",
+    "title": "Microsoft Azure Administrator",
+    "level": "associate",
+    "description": "Practice for the Azure Administrator Associate certification: identities and governance, storage, compute, virtual networking, and monitoring and maintenance. Includes a case study and problem-solution sets. Original practice questions written from the official skills outline.",
+    "durationMinutes": 100,
+    "seatMinutes": 120,
+    "questionCount": 50,
+    "passingScore": 700,
+    "domains": [
+      { "key": "identity", "name": "Manage Azure identities and governance", "min": 20, "max": 25 },
+      { "key": "storage", "name": "Implement and manage storage", "min": 15, "max": 20 },
+      { "key": "compute", "name": "Deploy and manage Azure compute resources", "min": 20, "max": 25 },
+      { "key": "network", "name": "Implement and manage virtual networking", "min": 15, "max": 20 },
+      { "key": "monitor", "name": "Monitor and maintain Azure resources", "min": 10, "max": 15 }
+    ],
+    "solutionSets": 1,
+    "caseStudies": 1,
+    "maxStrikes": 3,
+    "published": true
+  },
+  "caseStudies": [
+    {
+      "ref": "kestrel",
+      "title": "Kestrel Logistics",
+      "tabs": [
+        {
+          "title": "Overview",
+          "body": "Kestrel Logistics is a freight company with a head office in Lagos and branch offices in Abuja and Accra. The company has 1,200 employees.\n\nKestrel is moving its on-premises workloads to Azure over the next six months."
+        },
+        {
+          "title": "Existing environment",
+          "body": "Kestrel has a Microsoft Entra tenant named kestrel.example and one Azure subscription named Sub1.\n\nSub1 contains the following resources:\n- A virtual network named VNet1 in the West Europe region with the address space 10.10.0.0/16 and two subnets: Web (10.10.1.0/24) and Data (10.10.2.0/24).\n- Two Windows Server virtual machines named Web1 and Web2 in the Web subnet. Both have public IP addresses.\n- A storage account named kestreldocs that uses locally redundant storage (LRS) and contains a container named invoices.\n- A resource group named RG-Prod that contains all production resources.\n\nThe Accra office connects to Azure by using a site-to-site VPN."
+        },
+        {
+          "title": "Requirements",
+          "body": "Planned changes:\n- Remove the public IP addresses from Web1 and Web2.\n- Deploy a new virtual network named VNet2 in the North Europe region with the address space 10.20.0.0/16.\n\nTechnical requirements:\n- Administrators must connect to Web1 and Web2 by using RDP from the Azure portal without public IP addresses on the virtual machines.\n- Virtual machines in VNet1 and VNet2 must communicate privately.\n- The invoices data must remain available if a datacenter in West Europe fails. Costs must be minimized.\n- Invoices older than 90 days must move automatically to the archive tier and be deleted after seven years.\n- Members of a group named HelpDesk must be able to restart virtual machines in RG-Prod but must not be able to delete them or change their networking.\n- No one must be able to delete RG-Prod or its resources accidentally."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "ref": "i01", "domain": "identity", "type": "single",
+      "stem": "You create a new user named User1 in Microsoft Entra ID. When you try to assign a Microsoft 365 license to User1, the assignment fails.\n\nWhich property of User1 must you set before you can assign the license?",
+      "options": [
+        { "id": "a", "text": "Usage location" },
+        { "id": "b", "text": "Job title" },
+        { "id": "c", "text": "Department" },
+        { "id": "d", "text": "Manager" }
+      ],
+      "correct": "a",
+      "explanation": "A usage location is required before a license can be assigned, because service availability differs by country.",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/users/licensing-groups-assign"
+    },
+    {
+      "ref": "i02", "domain": "identity", "type": "single",
+      "stem": "You need a group whose membership automatically includes every user whose Department attribute is Sales.\n\nWhich membership type should you configure for the group?",
+      "options": [
+        { "id": "a", "text": "Dynamic user" },
+        { "id": "b", "text": "Assigned" },
+        { "id": "c", "text": "Dynamic device" },
+        { "id": "d", "text": "Microsoft 365 with assigned owners" }
+      ],
+      "correct": "a",
+      "explanation": "A dynamic user membership rule, such as user.department -eq \"Sales\", adds and removes users automatically. Dynamic groups require a Microsoft Entra ID P1 license or higher.",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership"
+    },
+    {
+      "ref": "i03", "domain": "identity", "type": "yesno",
+      "stem": "For each of the following statements about Microsoft Entra groups, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "A security group can be used to assign Azure RBAC roles to its members." },
+        { "id": "s2", "text": "A group with dynamic device membership can contain users." },
+        { "id": "s3", "text": "Licenses can be assigned to a group so that its members receive them automatically." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Security groups can be assigned Azure roles. A dynamic device group contains only devices. Group-based licensing assigns licenses to all members of a group.",
+      "reference": "https://learn.microsoft.com/en-us/entra/fundamentals/concept-learn-about-groups"
+    },
+    {
+      "ref": "i04", "domain": "identity", "type": "single",
+      "stem": "A consultant from a partner company needs access to a resource group in your subscription. The consultant must sign in with their own company account.\n\nWhat should you do first?",
+      "options": [
+        { "id": "a", "text": "Invite the consultant as a guest user in Microsoft Entra ID." },
+        { "id": "b", "text": "Create a new member user for the consultant in your tenant." },
+        { "id": "c", "text": "Create a shared access signature for the resource group." },
+        { "id": "d", "text": "Add the consultant's domain as a custom domain in your tenant." }
+      ],
+      "correct": "a",
+      "explanation": "Microsoft Entra B2B collaboration invites external users as guests. They sign in with their own credentials, and you can then assign them Azure roles.",
+      "reference": "https://learn.microsoft.com/en-us/entra/external-id/what-is-b2b"
+    },
+    {
+      "ref": "i05", "domain": "identity", "type": "dropdown",
+      "stem": "You are configuring self-service password reset (SSPR) for a pilot group of users. The users must prove their identity with two different methods before they can reset their password.",
+      "template": "Set Self service password reset enabled to [[s1]], and set Number of methods required to reset to [[s2]].",
+      "slots": {
+        "s1": { "options": ["Selected", "All", "None"] },
+        "s2": { "options": ["1", "2", "3"] }
+      },
+      "map": { "s1": "Selected", "s2": "2" },
+      "explanation": "Selected enables SSPR for a chosen group, which suits a pilot. The number of methods required can be 1 or 2.",
+      "reference": "https://learn.microsoft.com/en-us/entra/identity/authentication/tutorial-enable-sspr"
+    },
+    {
+      "ref": "i06", "domain": "identity", "type": "single",
+      "stem": "Members of a group must be able to start, stop, restart and resize virtual machines in a resource group. They must not be able to change the virtual networks or grant access to others.\n\nWhich built-in role should you assign to the group at the resource group scope?",
+      "options": [
+        { "id": "a", "text": "Virtual Machine Contributor" },
+        { "id": "b", "text": "Contributor" },
+        { "id": "c", "text": "Owner" },
+        { "id": "d", "text": "Network Contributor" }
+      ],
+      "correct": "a",
+      "explanation": "Virtual Machine Contributor lets users manage virtual machines but not the virtual networks or storage accounts they connect to, and not access to them. Contributor would allow changes to all resources.",
+      "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles"
+    },
+    {
+      "ref": "i07", "domain": "identity", "type": "single",
+      "stem": "You have a subscription that contains a resource group named RG1. User1 is assigned the Reader role on the subscription and the Contributor role on RG1.\n\nWhat can User1 do?",
+      "options": [
+        { "id": "a", "text": "View all resources in the subscription and manage resources in RG1." },
+        { "id": "b", "text": "Only view resources, because Reader at the higher scope overrides Contributor." },
+        { "id": "c", "text": "Manage all resources in the subscription." },
+        { "id": "d", "text": "Manage resources in RG1 and assign roles to other users in RG1." }
+      ],
+      "correct": "a",
+      "explanation": "Azure RBAC is additive: effective permissions are the union of all assignments. Reader on the subscription lets User1 view everything, and Contributor on RG1 lets User1 manage resources there. Contributor cannot assign roles.",
+      "reference": "https://learn.microsoft.com/en-us/azure/role-based-access-control/overview"
+    },
+    {
+      "ref": "i08", "domain": "identity", "type": "match",
+      "stem": "You need to choose an Azure Policy effect for each requirement.\n\nWhich effect should you choose for each requirement?",
+      "choices": [
+        { "id": "deny", "text": "Deny" },
+        { "id": "audit", "text": "Audit" },
+        { "id": "modify", "text": "Modify" },
+        { "id": "dine", "text": "DeployIfNotExists" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Block the creation of storage accounts that allow public blob access" },
+        { "id": "t2", "text": "Report virtual machines that do not use managed disks, without blocking them" },
+        { "id": "t3", "text": "Add a CostCenter tag to resources that do not have one" },
+        { "id": "t4", "text": "Automatically deploy a diagnostic setting to resources that lack one" }
+      ],
+      "map": { "t1": "deny", "t2": "audit", "t3": "modify", "t4": "dine" },
+      "explanation": "Deny blocks non-compliant requests. Audit only reports. Modify adds or changes properties such as tags. DeployIfNotExists deploys a related resource when it is missing; both Modify and DeployIfNotExists use a managed identity for remediation.",
+      "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-basics"
+    },
+    {
+      "ref": "i09", "domain": "identity", "type": "yesno",
+      "stem": "You assign a policy with the Deny effect that allows only the West Europe region. Some resources were created in East US before the assignment.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "The existing resources in East US are deleted automatically." },
+        { "id": "s2", "text": "The existing resources in East US are reported as non-compliant." },
+        { "id": "s3", "text": "New deployments to East US are blocked." }
+      ],
+      "values": { "s1": false, "s2": true, "s3": true },
+      "explanation": "Deny prevents new non-compliant deployments and marks existing non-compliant resources as non-compliant, but it never deletes existing resources.",
+      "reference": "https://learn.microsoft.com/en-us/azure/governance/policy/concepts/effect-deny"
+    },
+    {
+      "ref": "i10", "domain": "identity", "type": "single",
+      "stem": "You apply a ReadOnly lock to a storage account. Users with the Contributor role report a problem when they work with the account in the Azure portal.\n\nWhich task can the users no longer perform?",
+      "options": [
+        { "id": "a", "text": "List the storage account access keys" },
+        { "id": "b", "text": "View the storage account properties" },
+        { "id": "c", "text": "View the storage account in the list of resources" },
+        { "id": "d", "text": "View the storage account's tags" }
+      ],
+      "correct": "a",
+      "explanation": "Listing access keys is a POST operation, which a ReadOnly lock blocks. This can stop users from browsing data in the portal with key-based access. Viewing properties is still allowed.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+    },
+    {
+      "ref": "i11", "domain": "identity", "type": "single",
+      "stem": "You need to receive an email when the actual spending in a subscription reaches 90 percent of 2,000 USD per month.\n\nWhat should you create?",
+      "options": [
+        { "id": "a", "text": "A budget with an alert condition in Cost Management" },
+        { "id": "b", "text": "An Azure Policy assignment with the Audit effect" },
+        { "id": "c", "text": "A metric alert rule on the subscription" },
+        { "id": "d", "text": "A resource lock on the subscription" }
+      ],
+      "correct": "a",
+      "explanation": "Cost Management budgets let you define an amount and alert conditions (for example 90 percent of actual or forecast cost) that notify recipients by email.",
+      "reference": "https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets"
+    },
+    {
+      "ref": "s01", "domain": "storage", "type": "single",
+      "stem": "You need to give a partner temporary read access to one blob container for seven days. You must be able to revoke the access early without regenerating the storage account keys.\n\nWhat should you do?",
+      "options": [
+        { "id": "a", "text": "Create a stored access policy on the container and issue a service SAS that uses the policy." },
+        { "id": "b", "text": "Give the partner one of the storage account access keys." },
+        { "id": "c", "text": "Create an account SAS that expires in seven days." },
+        { "id": "d", "text": "Enable anonymous public read access on the container." }
+      ],
+      "correct": "a",
+      "explanation": "A service SAS tied to a stored access policy can be revoked by changing or deleting the policy, without regenerating the account keys.",
+      "reference": "https://learn.microsoft.com/en-us/rest/api/storageservices/define-stored-access-policy"
+    },
+    {
+      "ref": "s02", "domain": "storage", "type": "match",
+      "stem": "You need to choose the type of shared access signature for each requirement.\n\nWhich type should you choose for each requirement?",
+      "choices": [
+        { "id": "user", "text": "User delegation SAS" },
+        { "id": "service", "text": "Service SAS" },
+        { "id": "account", "text": "Account SAS" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Signed with Microsoft Entra credentials instead of an account key (Blob Storage only)" },
+        { "id": "t2", "text": "Grants access to resources in one service only, such as blobs, and can use a stored access policy" },
+        { "id": "t3", "text": "Grants access to service-level operations across more than one storage service" }
+      ],
+      "map": { "t1": "user", "t2": "service", "t3": "account" },
+      "explanation": "A user delegation SAS is secured with Entra credentials and is the most secure option for Blob Storage. A service SAS covers one service. An account SAS can cover several services and service-level operations.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-sas-overview"
+    },
+    {
+      "ref": "s03", "domain": "storage", "type": "single",
+      "stem": "A storage account must accept traffic only from a subnet named Apps in VNet1. Traffic must stay on the Microsoft backbone, and the storage account can keep its public endpoint.\n\nWhat should you configure?",
+      "options": [
+        { "id": "a", "text": "A service endpoint for Microsoft.Storage on the Apps subnet, and a virtual network rule in the storage firewall" },
+        { "id": "b", "text": "A stored access policy" },
+        { "id": "c", "text": "Customer-managed keys" },
+        { "id": "d", "text": "Geo-redundant storage" }
+      ],
+      "correct": "a",
+      "explanation": "A service endpoint extends the subnet's identity to the storage service over the backbone, and a virtual network rule in the storage firewall then allows only that subnet. A private endpoint would instead give the account a private IP address.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-network-security"
+    },
+    {
+      "ref": "s04", "domain": "storage", "type": "yesno",
+      "stem": "For each of the following statements about storage account access keys, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Each storage account has two access keys so that you can rotate keys without downtime." },
+        { "id": "s2", "text": "Regenerating a key invalidates SAS tokens that were signed with that key." },
+        { "id": "s3", "text": "Access keys can be scoped to a single container." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Two keys allow rotation. A SAS signed with a key stops working when that key is regenerated. Access keys give full access to the whole account; use SAS or RBAC for narrower access.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-keys-manage"
+    },
+    {
+      "ref": "s05", "domain": "storage", "type": "single",
+      "stem": "You need to copy blobs asynchronously from a storage account in West Europe to a storage account in North Europe whenever they are created or updated.\n\nWhich feature should you configure?",
+      "options": [
+        { "id": "a", "text": "Object replication" },
+        { "id": "b", "text": "Lifecycle management" },
+        { "id": "c", "text": "Soft delete" },
+        { "id": "d", "text": "A stored access policy" }
+      ],
+      "correct": "a",
+      "explanation": "Object replication copies block blobs asynchronously between a source and a destination account. It requires blob versioning on both accounts and the change feed on the source account.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview"
+    },
+    {
+      "ref": "s06", "domain": "storage", "type": "multi",
+      "stem": "You plan to configure object replication from storage1 to storage2.\n\nWhich two settings must be enabled? Each correct answer presents part of the solution.",
+      "options": [
+        { "id": "a", "text": "Blob versioning on both storage1 and storage2" },
+        { "id": "b", "text": "Change feed on storage1" },
+        { "id": "c", "text": "The hierarchical namespace on storage2" },
+        { "id": "d", "text": "Geo-redundant storage on storage1" },
+        { "id": "e", "text": "A ReadOnly lock on storage2" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": "Object replication requires blob versioning on the source and destination accounts and the change feed on the source account. Accounts with a hierarchical namespace are not supported.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/object-replication-overview"
+    },
+    {
+      "ref": "s07", "domain": "storage", "type": "single",
+      "stem": "Users sometimes delete blobs by mistake. You need to be able to recover deleted blobs for up to 14 days.\n\nWhat should you configure?",
+      "options": [
+        { "id": "a", "text": "Soft delete for blobs with a 14-day retention period" },
+        { "id": "b", "text": "A lifecycle management rule" },
+        { "id": "c", "text": "Zone-redundant storage" },
+        { "id": "d", "text": "The cool access tier" }
+      ],
+      "correct": "a",
+      "explanation": "Blob soft delete keeps deleted blobs for the retention period you set (1 to 365 days), during which you can restore them.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/soft-delete-blob-overview"
+    },
+    {
+      "ref": "s08", "domain": "storage", "type": "yesno",
+      "stem": "For each of the following statements about blob lifecycle management, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "A rule can move blobs to the cool or archive tier based on the number of days since they were last modified." },
+        { "id": "s2", "text": "A rule can delete blobs after a number of days." },
+        { "id": "s3", "text": "Rules run instantly whenever a blob is created." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Lifecycle rules can tier or delete blobs based on age (modification, creation or last access). The policy runs about once a day, so actions are not instant.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
+    },
+    {
+      "ref": "s09", "domain": "storage", "type": "single",
+      "stem": "A storage account uses locally redundant storage (LRS). The data must remain available if a single datacenter in the region fails, but replication to another region is not required.\n\nWhich redundancy option should you change to?",
+      "options": [
+        { "id": "a", "text": "Zone-redundant storage (ZRS)" },
+        { "id": "b", "text": "Geo-redundant storage (GRS)" },
+        { "id": "c", "text": "Read-access geo-redundant storage (RA-GRS)" },
+        { "id": "d", "text": "Keep LRS and enable soft delete" }
+      ],
+      "correct": "a",
+      "explanation": "ZRS replicates data across three availability zones in the primary region, which protects against a datacenter failure without paying for a secondary region.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+    },
+    {
+      "ref": "c01", "domain": "compute", "type": "match",
+      "stem": "You are reviewing an Azure Resource Manager (ARM) template.\n\nWhich section should you use for each purpose?",
+      "choices": [
+        { "id": "params", "text": "parameters" },
+        { "id": "vars", "text": "variables" },
+        { "id": "res", "text": "resources" },
+        { "id": "out", "text": "outputs" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Values supplied at deployment time, such as the VM size" },
+        { "id": "t2", "text": "Values calculated inside the template and reused, such as a resource name built from a prefix" },
+        { "id": "t3", "text": "The Azure resources to deploy or update" },
+        { "id": "t4", "text": "Values returned after deployment, such as a public IP address" }
+      ],
+      "map": { "t1": "params", "t2": "vars", "t3": "res", "t4": "out" },
+      "explanation": "Parameters are provided at deployment. Variables are computed values reused in the template. Resources define what to deploy. Outputs return values from the deployment.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/syntax"
+    },
+    {
+      "ref": "c02", "domain": "compute", "type": "single",
+      "stem": "You have an ARM template in JSON. You need to convert it to a Bicep file so that your team can maintain it more easily.\n\nWhich command should you run?",
+      "options": [
+        { "id": "a", "text": "az bicep decompile --file main.json" },
+        { "id": "b", "text": "az bicep build --file main.json" },
+        { "id": "c", "text": "az deployment group export --file main.json" },
+        { "id": "d", "text": "az group create --template main.json" }
+      ],
+      "correct": "a",
+      "explanation": "az bicep decompile converts an ARM JSON template to Bicep. az bicep build does the opposite, compiling Bicep to ARM JSON.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/decompile"
+    },
+    {
+      "ref": "c03", "domain": "compute", "type": "single",
+      "stem": "You need to deploy a Bicep file named main.bicep to a resource group named RG1 by using the Azure CLI.\n\nWhich command should you run?",
+      "options": [
+        { "id": "a", "text": "az deployment group create --resource-group RG1 --template-file main.bicep" },
+        { "id": "b", "text": "az group deployment start --name RG1 --file main.bicep" },
+        { "id": "c", "text": "az bicep decompile --file main.bicep --resource-group RG1" },
+        { "id": "d", "text": "az resource create --resource-group RG1 --template main.bicep" }
+      ],
+      "correct": "a",
+      "explanation": "az deployment group create deploys an ARM template or Bicep file to a resource group. The CLI compiles Bicep automatically.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-cli"
+    },
+    {
+      "ref": "c04", "domain": "compute", "type": "yesno",
+      "stem": "You have a virtual machine named VM1 that was created as a standalone VM.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "You can add VM1 to an existing availability set without recreating it." },
+        { "id": "s2", "text": "You can add a data disk to VM1 while it is running." },
+        { "id": "s3", "text": "Changing VM1 to a size that is not available on its current hardware cluster requires VM1 to be deallocated." }
+      ],
+      "values": { "s1": false, "s2": true, "s3": true },
+      "explanation": "A VM can only be placed in an availability set when it is created. Data disks can be attached to a running VM. Resizing to a size not available on the current cluster requires deallocation.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview"
+    },
+    {
+      "ref": "c05", "domain": "compute", "type": "single",
+      "stem": "You plan to deploy two virtual machines for a web tier. The VMs must stay available if an entire datacenter in the region fails.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Deploy the VMs to two different availability zones." },
+        { "id": "b", "text": "Deploy the VMs to the same availability set." },
+        { "id": "c", "text": "Deploy the VMs to the same proximity placement group." },
+        { "id": "d", "text": "Deploy the VMs to the same dedicated host." }
+      ],
+      "correct": "a",
+      "explanation": "Availability zones are separate datacenters within a region. An availability set only protects against rack-level hardware failures and maintenance within one datacenter.",
+      "reference": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"
+    },
+    {
+      "ref": "c06", "domain": "compute", "type": "single",
+      "stem": "You need to move a virtual machine and its related resources from West Europe to North Europe.\n\nWhich service should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Resource Mover" },
+        { "id": "b", "text": "The Move to another resource group option" },
+        { "id": "c", "text": "Azure Policy" },
+        { "id": "d", "text": "AzCopy" }
+      ],
+      "correct": "a",
+      "explanation": "Moving resources between resource groups or subscriptions does not change their region. Azure Resource Mover moves resources such as VMs to another region.",
+      "reference": "https://learn.microsoft.com/en-us/azure/resource-mover/overview"
+    },
+    {
+      "ref": "c07", "domain": "compute", "type": "single",
+      "stem": "A VM must have its temporary disk, disk caches and data flowing between the compute host and storage encrypted at the host, in addition to the default server-side encryption.\n\nWhat should you enable?",
+      "options": [
+        { "id": "a", "text": "Encryption at host" },
+        { "id": "b", "text": "A ReadOnly lock" },
+        { "id": "c", "text": "Accelerated networking" },
+        { "id": "d", "text": "Boot diagnostics" }
+      ],
+      "correct": "a",
+      "explanation": "Encryption at host encrypts the temporary disk and disk caches and encrypts data as it flows from the host to the storage service.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption"
+    },
+    {
+      "ref": "c08", "domain": "compute", "type": "single",
+      "stem": "You need a group of identical virtual machines that adds instances when average CPU exceeds 70 percent and removes instances when it falls below 30 percent.\n\nWhat should you deploy?",
+      "options": [
+        { "id": "a", "text": "A Virtual Machine Scale Set with autoscale rules" },
+        { "id": "b", "text": "An availability set with two VMs" },
+        { "id": "c", "text": "A proximity placement group" },
+        { "id": "d", "text": "An Azure Container Registry" }
+      ],
+      "correct": "a",
+      "explanation": "Virtual Machine Scale Sets support autoscale rules based on metrics such as CPU to change the number of instances.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-autoscale-overview"
+    },
+    {
+      "ref": "c09", "domain": "compute", "type": "single",
+      "stem": "Your company needs a private container registry that replicates images to registries in several Azure regions.\n\nWhich Azure Container Registry service tier should you use?",
+      "options": [
+        { "id": "a", "text": "Premium" },
+        { "id": "b", "text": "Standard" },
+        { "id": "c", "text": "Basic" },
+        { "id": "d", "text": "Any tier, because geo-replication is included in all tiers" }
+      ],
+      "correct": "a",
+      "explanation": "Geo-replication is a Premium tier feature of Azure Container Registry.",
+      "reference": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-skus"
+    },
+    {
+      "ref": "c10", "domain": "compute", "type": "match",
+      "stem": "You need to choose a container service for each requirement.\n\nWhich service should you choose for each requirement?",
+      "choices": [
+        { "id": "aci", "text": "Azure Container Instances" },
+        { "id": "aca", "text": "Azure Container Apps" },
+        { "id": "acr", "text": "Azure Container Registry" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Store and manage private container images" },
+        { "id": "t2", "text": "Run a single container for a short batch task with the least configuration" },
+        { "id": "t3", "text": "Run microservices that scale to zero based on HTTP traffic or events" }
+      ],
+      "map": { "t1": "acr", "t2": "aci", "t3": "aca" },
+      "explanation": "Container Registry stores images. Container Instances runs containers simply, without orchestration. Container Apps runs serverless microservices with scaling rules, including scale to zero.",
+      "reference": "https://learn.microsoft.com/en-us/azure/container-apps/compare-options"
+    },
+    {
+      "ref": "c11", "domain": "compute", "type": "dropdown",
+      "stem": "You have an Azure Container Instances container group that runs a nightly job. The container must not be restarted after it finishes successfully, but it must be restarted if it fails.",
+      "template": "Set the restart policy of the container group to [[s1]].",
+      "slots": { "s1": { "options": ["OnFailure", "Always", "Never"] } },
+      "map": { "s1": "OnFailure" },
+      "explanation": "OnFailure restarts containers only when they exit with an error. Always restarts them whenever they stop; Never does not restart them.",
+      "reference": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-restart-policy"
+    },
+    {
+      "ref": "c12", "domain": "compute", "type": "single",
+      "stem": "An App Service web app runs in the Basic tier. You need to add autoscaling and deployment slots.\n\nWhat is the minimum App Service plan tier that you should scale up to?",
+      "options": [
+        { "id": "a", "text": "Standard" },
+        { "id": "b", "text": "Shared" },
+        { "id": "c", "text": "Free" },
+        { "id": "d", "text": "Isolated" }
+      ],
+      "correct": "a",
+      "explanation": "Autoscale and deployment slots require at least the Standard tier.",
+      "reference": "https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans"
+    },
+    {
+      "ref": "c13", "domain": "compute", "type": "match",
+      "stem": "You need to map custom domains to an App Service web app named app1 (app1.azurewebsites.net).\n\nWhich DNS record should you create for each domain?",
+      "choices": [
+        { "id": "cname", "text": "A CNAME record that points to app1.azurewebsites.net" },
+        { "id": "a", "text": "An A record that points to the app's IP address, plus a TXT record for verification" },
+        { "id": "mx", "text": "An MX record" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "www.kestrel.example" },
+        { "id": "t2", "text": "kestrel.example (the root domain)" }
+      ],
+      "map": { "t1": "cname", "t2": "a" },
+      "explanation": "Subdomains such as www are usually mapped with a CNAME. The root (apex) domain cannot use a CNAME, so you use an A record and a TXT (asuid) record to verify ownership.",
+      "reference": "https://learn.microsoft.com/en-us/azure/app-service/app-service-web-tutorial-custom-domain"
+    },
+    {
+      "ref": "c14", "domain": "compute", "type": "yesno",
+      "stem": "For each of the following statements about App Service deployment slots, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Swapping a staging slot into production can eliminate downtime during deployment." },
+        { "id": "s2", "text": "An app setting marked as a deployment slot setting stays with its slot during a swap." },
+        { "id": "s3", "text": "Each deployment slot requires its own separate App Service plan." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Slots let you warm up a new version and swap it in without downtime. Slot (sticky) settings stay with the slot. Slots share the app's App Service plan.",
+      "reference": "https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots"
+    },
+    {
+      "ref": "c15", "domain": "compute", "type": "single",
+      "stem": "An App Service web app must reach a database that is only reachable through a virtual network. The app does not need to accept inbound traffic from the virtual network.\n\nWhat should you configure?",
+      "options": [
+        { "id": "a", "text": "Virtual network integration for the web app" },
+        { "id": "b", "text": "A private endpoint for the web app" },
+        { "id": "c", "text": "A deployment slot" },
+        { "id": "d", "text": "A custom domain" }
+      ],
+      "correct": "a",
+      "explanation": "Virtual network integration handles outbound traffic from the app into a virtual network. A private endpoint is for private inbound access to the app.",
+      "reference": "https://learn.microsoft.com/en-us/azure/app-service/overview-vnet-integration"
+    },
+    {
+      "ref": "n01", "domain": "network", "type": "single",
+      "stem": "You create a subnet with the address range 10.0.1.0/28 in an Azure virtual network.\n\nHow many IP addresses are available for virtual machines in the subnet?",
+      "options": [
+        { "id": "a", "text": "11" },
+        { "id": "b", "text": "14" },
+        { "id": "c", "text": "16" },
+        { "id": "d", "text": "13" }
+      ],
+      "correct": "a",
+      "explanation": "A /28 has 16 addresses. Azure reserves five addresses in every subnet (the first four and the last), leaving 11 usable addresses.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq"
+    },
+    {
+      "ref": "n02", "domain": "network", "type": "yesno",
+      "stem": "You have three virtual networks: VNetA, VNetB and VNetC. VNetA is peered with VNetB, and VNetB is peered with VNetC. No other peerings or gateways exist.\n\nFor each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Virtual machines in VNetA can communicate with virtual machines in VNetB." },
+        { "id": "s2", "text": "Virtual machines in VNetA can communicate with virtual machines in VNetC." },
+        { "id": "s3", "text": "Two virtual networks with overlapping address spaces can be peered." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": false },
+      "explanation": "Peering is not transitive: VNetA and VNetC need their own peering (or a hub with routing through an appliance or gateway). Address spaces must not overlap to be peered.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+    },
+    {
+      "ref": "n03", "domain": "network", "type": "single",
+      "stem": "All traffic from a subnet named Apps to the internet must pass through a network virtual appliance (NVA) at 10.0.5.4 for inspection.\n\nWhat should you do?",
+      "options": [
+        { "id": "a", "text": "Create a route table with a route 0.0.0.0/0, next hop type Virtual appliance, next hop address 10.0.5.4, and associate it with the Apps subnet." },
+        { "id": "b", "text": "Create a network security group that denies outbound internet traffic." },
+        { "id": "c", "text": "Peer the Apps subnet with the NVA." },
+        { "id": "d", "text": "Assign a public IP address to the NVA only." }
+      ],
+      "correct": "a",
+      "explanation": "A user-defined route for 0.0.0.0/0 with next hop Virtual appliance sends traffic to the NVA. IP forwarding must also be enabled on the NVA's network interface.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview"
+    },
+    {
+      "ref": "n04", "domain": "network", "type": "single",
+      "stem": "A network security group associated with a subnet has the following inbound rules:\n\nPriority 100: Allow TCP 3389 from 203.0.113.10\nPriority 200: Deny TCP 3389 from Any\nPriority 300: Allow TCP 443 from Any\n\nA user at 203.0.113.10 connects to a VM in the subnet by using RDP. No NSG is attached to the VM's network interface.\n\nWhat happens?",
+      "options": [
+        { "id": "a", "text": "The connection is allowed, because rules are processed in priority order and the rule with priority 100 matches first." },
+        { "id": "b", "text": "The connection is denied, because deny rules always win." },
+        { "id": "c", "text": "The connection is denied, because the default rules are evaluated first." },
+        { "id": "d", "text": "The connection is allowed only on port 443." }
+      ],
+      "correct": "a",
+      "explanation": "NSG rules are processed from the lowest priority number to the highest, and processing stops at the first match. The priority 100 rule allows the traffic.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview"
+    },
+    {
+      "ref": "n05", "domain": "network", "type": "single",
+      "stem": "You have 20 web servers and 10 database servers in the same subnet. You need NSG rules that allow SQL traffic only from the web servers to the database servers, without listing individual IP addresses.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Application security groups" },
+        { "id": "b", "text": "Service tags for each server" },
+        { "id": "c", "text": "A separate virtual network for each server" },
+        { "id": "d", "text": "Azure DNS private zones" }
+      ],
+      "correct": "a",
+      "explanation": "Application security groups group VM network interfaces, so NSG rules can use the groups (for example WebServers to DbServers) as source and destination instead of IP addresses.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups"
+    },
+    {
+      "ref": "n06", "domain": "network", "type": "single",
+      "stem": "You need to check whether traffic from a VM to a specific IP address and port is allowed or denied, and which NSG rule causes the result.\n\nWhich Azure Network Watcher tool should you use?",
+      "options": [
+        { "id": "a", "text": "IP flow verify" },
+        { "id": "b", "text": "Next hop" },
+        { "id": "c", "text": "Packet capture" },
+        { "id": "d", "text": "Topology" }
+      ],
+      "correct": "a",
+      "explanation": "IP flow verify tests a specific flow and reports whether it is allowed or denied and which security rule made the decision. Next hop shows routing, not security rules.",
+      "reference": "https://learn.microsoft.com/en-us/azure/network-watcher/ip-flow-verify-overview"
+    },
+    {
+      "ref": "n07", "domain": "network", "type": "dropdown",
+      "stem": "You need administrators to connect to virtual machines by using RDP and SSH from the Azure portal over TLS, without public IP addresses on the virtual machines.",
+      "template": "Deploy [[s1]] to a subnet named [[s2]].",
+      "slots": {
+        "s1": { "options": ["Azure Bastion", "Azure Firewall", "a VPN gateway", "a NAT gateway"] },
+        "s2": { "options": ["AzureBastionSubnet", "GatewaySubnet", "AzureFirewallSubnet", "any existing subnet"] }
+      },
+      "map": { "s1": "Azure Bastion", "s2": "AzureBastionSubnet" },
+      "explanation": "Azure Bastion provides browser-based RDP and SSH over TLS. It must be deployed to a dedicated subnet named AzureBastionSubnet (/26 or larger).",
+      "reference": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"
+    },
+    {
+      "ref": "n08", "domain": "network", "type": "match",
+      "stem": "You need to choose a connectivity option to an Azure SQL database for each requirement.\n\nWhich option should you choose for each requirement?",
+      "choices": [
+        { "id": "se", "text": "Service endpoint" },
+        { "id": "pe", "text": "Private endpoint" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "The database must get a private IP address from the virtual network." },
+        { "id": "t2", "text": "On-premises clients connected through a VPN must reach the database privately." },
+        { "id": "t3", "text": "Traffic from a subnet must use the Microsoft backbone while the database keeps its public endpoint, at no extra cost." }
+      ],
+      "map": { "t1": "pe", "t2": "pe", "t3": "se" },
+      "explanation": "A private endpoint gives the service a private IP address in your network, reachable from peered and on-premises networks. A service endpoint keeps the public endpoint but routes subnet traffic over the backbone, with no extra charge.",
+      "reference": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview"
+    },
+    {
+      "ref": "n09", "domain": "network", "type": "match",
+      "stem": "You need to choose a load-balancing service for each requirement.\n\nWhich service should you choose for each requirement?",
+      "choices": [
+        { "id": "ilb", "text": "Internal Azure Load Balancer" },
+        { "id": "plb", "text": "Public Azure Load Balancer" },
+        { "id": "agw", "text": "Azure Application Gateway" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Distribute TCP traffic from web servers to database VMs inside a virtual network" },
+        { "id": "t2", "text": "Route HTTP requests to different back-end pools based on the URL path, with a web application firewall" },
+        { "id": "t3", "text": "Distribute inbound internet TCP traffic across VMs at layer 4" }
+      ],
+      "map": { "t1": "ilb", "t2": "agw", "t3": "plb" },
+      "explanation": "Azure Load Balancer works at layer 4, with internal (private) or public front ends. Application Gateway works at layer 7 and supports path-based routing and a WAF.",
+      "reference": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview"
+    },
+    {
+      "ref": "m01", "domain": "monitor", "type": "single",
+      "stem": "You need to send a VM's platform metrics and resource logs to a Log Analytics workspace so that you can query them with KQL.\n\nWhat should you configure?",
+      "options": [
+        { "id": "a", "text": "A diagnostic setting on the resource" },
+        { "id": "b", "text": "A resource lock" },
+        { "id": "c", "text": "An Azure Policy initiative" },
+        { "id": "d", "text": "A budget" }
+      ],
+      "correct": "a",
+      "explanation": "Diagnostic settings route resource logs and platform metrics to destinations such as a Log Analytics workspace, a storage account or an event hub.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/diagnostic-settings"
+    },
+    {
+      "ref": "m02", "domain": "monitor", "type": "single",
+      "stem": "You need a KQL query that returns the number of heartbeat records for each computer in the last hour.\n\nWhich query should you use?",
+      "options": [
+        { "id": "a", "text": "Heartbeat | where TimeGenerated > ago(1h) | summarize count() by Computer" },
+        { "id": "b", "text": "SELECT Computer, COUNT(*) FROM Heartbeat WHERE TimeGenerated > 1h" },
+        { "id": "c", "text": "Heartbeat | project count() | where Computer > ago(1h)" },
+        { "id": "d", "text": "Heartbeat | sort by count() | take 1h" }
+      ],
+      "correct": "a",
+      "explanation": "KQL pipes a table through operators: where filters rows, ago(1h) means one hour before now, and summarize count() by Computer groups and counts.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-query-overview"
+    },
+    {
+      "ref": "m03", "domain": "monitor", "type": "match",
+      "stem": "You are configuring alerts in Azure Monitor.\n\nWhich component should you use for each requirement?",
+      "choices": [
+        { "id": "rule", "text": "Alert rule" },
+        { "id": "ag", "text": "Action group" },
+        { "id": "apr", "text": "Alert processing rule" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Define the condition, such as CPU above 90 percent for 5 minutes" },
+        { "id": "t2", "text": "Define who is notified and how, such as email and SMS to the on-call team" },
+        { "id": "t3", "text": "Suppress notifications during a planned maintenance window" }
+      ],
+      "map": { "t1": "rule", "t2": "ag", "t3": "apr" },
+      "explanation": "Alert rules define conditions. Action groups define notifications and actions. Alert processing rules modify fired alerts, for example suppressing them during maintenance.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview"
+    },
+    {
+      "ref": "m04", "domain": "monitor", "type": "single",
+      "stem": "You need to back up Azure virtual machines in West Europe by using Azure Backup.\n\nWhere must you create the Recovery Services vault?",
+      "options": [
+        { "id": "a", "text": "In the West Europe region" },
+        { "id": "b", "text": "In the paired region, North Europe" },
+        { "id": "c", "text": "In any region, because vaults are global" },
+        { "id": "d", "text": "In the same resource group as the VMs" }
+      ],
+      "correct": "a",
+      "explanation": "For Azure VM backup, the Recovery Services vault must be in the same region as the VMs. It does not need to be in the same resource group.",
+      "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-vms-introduction"
+    },
+    {
+      "ref": "m05", "domain": "monitor", "type": "match",
+      "stem": "You need to choose a vault type for each workload.\n\nWhich vault should you choose for each workload?",
+      "choices": [
+        { "id": "rsv", "text": "Recovery Services vault" },
+        { "id": "bv", "text": "Backup vault" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Azure virtual machines" },
+        { "id": "t2", "text": "Azure Blob Storage (operational and vaulted backup)" },
+        { "id": "t3", "text": "Azure Disks (disk snapshots)" },
+        { "id": "t4", "text": "Azure Files shares" }
+      ],
+      "map": { "t1": "rsv", "t2": "bv", "t3": "bv", "t4": "rsv" },
+      "explanation": "Recovery Services vaults protect workloads such as Azure VMs, SQL Server in VMs and Azure Files. Backup vaults protect newer workloads such as Azure Disks, Blobs and Azure Database for PostgreSQL.",
+      "reference": "https://learn.microsoft.com/en-us/azure/backup/backup-vault-overview"
+    },
+    {
+      "ref": "m06", "domain": "monitor", "type": "order",
+      "stem": "You use Azure Site Recovery to replicate a virtual machine from West Europe to North Europe. You need to validate your disaster recovery plan without affecting production, and then fail over for real.\n\nWhich four actions should you perform in sequence?",
+      "items": [
+        { "id": "test", "text": "Run a test failover to an isolated virtual network" },
+        { "id": "clean", "text": "Clean up the test failover" },
+        { "id": "fail", "text": "Run a failover to North Europe" },
+        { "id": "commit", "text": "Commit the failover" },
+        { "id": "delete", "text": "Delete the Recovery Services vault" },
+        { "id": "lock", "text": "Apply a ReadOnly lock to the source VM" }
+      ],
+      "sequence": ["test", "clean", "fail", "commit"],
+      "explanation": "Test failover validates recovery in an isolated network; clean it up afterwards. For a real event, run the failover and then commit it. You can then re-protect to replicate back.",
+      "reference": "https://learn.microsoft.com/en-us/azure/site-recovery/azure-to-azure-tutorial-failover-failback"
+    },
+    {
+      "ref": "m07", "domain": "monitor", "type": "single",
+      "stem": "Network administrators need to monitor latency and packet loss between an on-premises server and an Azure VM continuously, and to be alerted when connectivity degrades.\n\nWhat should they use?",
+      "options": [
+        { "id": "a", "text": "Connection monitor in Azure Network Watcher" },
+        { "id": "b", "text": "IP flow verify" },
+        { "id": "c", "text": "Azure Advisor" },
+        { "id": "d", "text": "Resource health" }
+      ],
+      "correct": "a",
+      "explanation": "Connection monitor continuously checks reachability, latency and packet loss between endpoints in Azure and on-premises, and integrates with Azure Monitor alerts.",
+      "reference": "https://learn.microsoft.com/en-us/azure/network-watcher/connection-monitor-overview"
+    },
+    {
+      "ref": "k01", "domain": "network", "type": "single", "caseStudy": "kestrel",
+      "stem": "You need to meet the technical requirement for administrator access to Web1 and Web2 after the public IP addresses are removed.\n\nWhat should you do first?",
+      "options": [
+        { "id": "a", "text": "Add a subnet named AzureBastionSubnet to VNet1." },
+        { "id": "b", "text": "Add a subnet named GatewaySubnet to VNet1." },
+        { "id": "c", "text": "Create a network security group that allows RDP from the internet." },
+        { "id": "d", "text": "Peer VNet1 with VNet2." }
+      ],
+      "correct": "a",
+      "explanation": "Azure Bastion gives RDP from the portal without public IPs on the VMs. It requires a subnet named AzureBastionSubnet in the virtual network.",
+      "reference": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview"
+    },
+    {
+      "ref": "k02", "domain": "network", "type": "single", "caseStudy": "kestrel",
+      "stem": "You need to meet the requirement for communication between VNet1 and VNet2.\n\nWhat should you configure?",
+      "options": [
+        { "id": "a", "text": "Global virtual network peering between VNet1 and VNet2" },
+        { "id": "b", "text": "A site-to-site VPN between VNet1 and the Accra office" },
+        { "id": "c", "text": "A service endpoint on the Web subnet" },
+        { "id": "d", "text": "A user-defined route on the Data subnet" }
+      ],
+      "correct": "a",
+      "explanation": "VNet1 (West Europe) and VNet2 (North Europe) are in different regions, and their address spaces (10.10.0.0/16 and 10.20.0.0/16) do not overlap, so global peering connects them privately.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview"
+    },
+    {
+      "ref": "k03", "domain": "storage", "type": "single", "caseStudy": "kestrel",
+      "stem": "You need to change the redundancy of the kestreldocs storage account to meet the requirement for the invoices data.\n\nWhich redundancy option should you choose?",
+      "options": [
+        { "id": "a", "text": "Zone-redundant storage (ZRS)" },
+        { "id": "b", "text": "Geo-redundant storage (GRS)" },
+        { "id": "c", "text": "Read-access geo-zone-redundant storage (RA-GZRS)" },
+        { "id": "d", "text": "Keep locally redundant storage (LRS)" }
+      ],
+      "correct": "a",
+      "explanation": "The data must survive a datacenter failure in West Europe at minimum cost. ZRS replicates across availability zones in the region; geo-redundant options cost more than the requirement needs.",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/common/storage-redundancy"
+    },
+    {
+      "ref": "k04", "domain": "storage", "type": "dropdown", "caseStudy": "kestrel",
+      "stem": "You need to configure a lifecycle management rule for the invoices container to meet the requirements.",
+      "template": "Move blobs to the archive tier when they were last modified more than [[s1]] days ago, and delete blobs when they were last modified more than [[s2]] days ago.",
+      "slots": {
+        "s1": { "options": ["30", "90", "180", "365"] },
+        "s2": { "options": ["365", "1825", "2555", "3650"] }
+      },
+      "map": { "s1": "90", "s2": "2555" },
+      "explanation": "The requirement is archive after 90 days and delete after seven years, which is about 2,555 days (7 × 365).",
+      "reference": "https://learn.microsoft.com/en-us/azure/storage/blobs/lifecycle-management-overview"
+    },
+    {
+      "ref": "k05", "domain": "identity", "type": "multi", "caseStudy": "kestrel",
+      "stem": "You need to meet the requirements for the HelpDesk group and for protecting RG-Prod.\n\nWhich two actions should you perform? Each correct answer presents part of the solution.",
+      "options": [
+        { "id": "a", "text": "Assign the Virtual Machine Contributor role to HelpDesk at the RG-Prod scope." },
+        { "id": "b", "text": "Apply a Delete (CanNotDelete) lock to RG-Prod." },
+        { "id": "c", "text": "Assign the Owner role to HelpDesk at the RG-Prod scope." },
+        { "id": "d", "text": "Apply a ReadOnly lock to RG-Prod." },
+        { "id": "e", "text": "Assign the Network Contributor role to HelpDesk at the subscription scope." }
+      ],
+      "correct": ["a", "b"],
+      "explanation": "Virtual Machine Contributor lets HelpDesk restart VMs without managing their networking. A Delete lock on RG-Prod prevents accidental deletion of the group and its resources, and it also stops HelpDesk deleting VMs, while still allowing restarts. A ReadOnly lock would block restarts.",
+      "reference": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources"
+    },
+    {
+      "ref": "as1-1", "domain": "network", "type": "solution", "set": "rdp-nsg", "order": 1,
+      "goal": "You have a virtual machine named VM1 in a subnet named Subnet1. A network security group named NSG1 is associated with Subnet1, and NSG2 is associated with VM1's network interface. Neither NSG has custom rules.\n\nYou need to allow RDP connections to VM1 from the internet.",
+      "stem": "You add an inbound rule that allows TCP port 3389 from Any to NSG1 only.",
+      "correct": "no",
+      "explanation": "Inbound traffic is evaluated by the subnet NSG and then the NIC NSG. NSG2 still denies the traffic with its default DenyAllInBound rule.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works"
+    },
+    {
+      "ref": "as1-2", "domain": "network", "type": "solution", "set": "rdp-nsg", "order": 2,
+      "goal": "You have a virtual machine named VM1 in a subnet named Subnet1. A network security group named NSG1 is associated with Subnet1, and NSG2 is associated with VM1's network interface. Neither NSG has custom rules.\n\nYou need to allow RDP connections to VM1 from the internet.",
+      "stem": "You add an inbound rule that allows TCP port 3389 from Any to both NSG1 and NSG2.",
+      "correct": "yes",
+      "explanation": "When NSGs are applied to both the subnet and the NIC, traffic must be allowed by both. Allowing RDP in both NSGs permits the connection (assuming VM1 has a public IP address).",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works"
+    },
+    {
+      "ref": "as1-3", "domain": "network", "type": "solution", "set": "rdp-nsg", "order": 3,
+      "goal": "You have a virtual machine named VM1 in a subnet named Subnet1. A network security group named NSG1 is associated with Subnet1, and NSG2 is associated with VM1's network interface. Neither NSG has custom rules.\n\nYou need to allow RDP connections to VM1 from the internet.",
+      "stem": "You add an outbound rule that allows TCP port 3389 to Any to NSG2.",
+      "correct": "no",
+      "explanation": "RDP to VM1 is inbound traffic. An outbound rule does not allow it, and both NSGs still deny inbound internet traffic by default. (Return traffic is allowed automatically because NSGs are stateful.)",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works"
+    },
+    {
+      "ref": "as2-1", "domain": "compute", "type": "solution", "set": "vm-ha", "order": 1,
+      "goal": "You plan to deploy two virtual machines that run a web application in the West Europe region.\n\nYou need to ensure that the application remains available if one datacenter in the region fails.",
+      "stem": "You deploy both VMs to one availability set with two fault domains.",
+      "correct": "no",
+      "explanation": "An availability set spreads VMs across fault domains within a single datacenter, so it does not protect against the loss of a whole datacenter.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability"
+    },
+    {
+      "ref": "as2-2", "domain": "compute", "type": "solution", "set": "vm-ha", "order": 2,
+      "goal": "You plan to deploy two virtual machines that run a web application in the West Europe region.\n\nYou need to ensure that the application remains available if one datacenter in the region fails.",
+      "stem": "You deploy one VM to availability zone 1 and the other VM to availability zone 2, behind a Standard load balancer.",
+      "correct": "yes",
+      "explanation": "Availability zones are separate datacenters. Spreading the VMs across zones keeps one running if a datacenter fails, and a zone-redundant Standard load balancer sends traffic to the healthy VM.",
+      "reference": "https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview"
+    },
+    {
+      "ref": "as2-3", "domain": "compute", "type": "solution", "set": "vm-ha", "order": 3,
+      "goal": "You plan to deploy two virtual machines that run a web application in the West Europe region.\n\nYou need to ensure that the application remains available if one datacenter in the region fails.",
+      "stem": "You deploy both VMs to the same proximity placement group.",
+      "correct": "no",
+      "explanation": "A proximity placement group keeps VMs physically close for low latency, which is the opposite of spreading them across datacenters.",
+      "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/co-location"
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "exam": {
+    "code": "DP-900",
+    "title": "Microsoft Azure Data Fundamentals",
+    "level": "fundamentals",
+    "description": "Practice for the Azure Data Fundamentals certification: core data concepts, relational and non-relational data on Azure, and analytics workloads. Original practice questions written from the official skills outline.",
+    "durationMinutes": 45,
+    "seatMinutes": 65,
+    "questionCount": 45,
+    "passingScore": 700,
+    "domains": [
+      { "key": "core", "name": "Describe core data concepts", "min": 25, "max": 30 },
+      { "key": "rel", "name": "Identify considerations for relational data on Azure", "min": 20, "max": 25 },
+      { "key": "nonrel", "name": "Describe considerations for working with non-relational data on Azure", "min": 15, "max": 20 },
+      { "key": "analytics", "name": "Describe an analytics workload", "min": 25, "max": 30 }
+    ],
+    "solutionSets": 1,
+    "caseStudies": 0,
+    "maxStrikes": 3,
+    "published": true
+  },
+  "caseStudies": [],
+  "questions": [
+    {
+      "ref": "d01", "domain": "core", "type": "match",
+      "stem": "You need to classify the following data.\n\nWhich type of data should you identify for each example?",
+      "choices": [
+        { "id": "st", "text": "Structured" },
+        { "id": "semi", "text": "Semi-structured" },
+        { "id": "un", "text": "Unstructured" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "A table of customers in which every row has the same columns" },
+        { "id": "t2", "text": "JSON documents in which each order can have different fields" },
+        { "id": "t3", "text": "Scanned images of signed contracts" }
+      ],
+      "map": { "t1": "st", "t2": "semi", "t3": "un" },
+      "explanation": "Structured data follows a fixed schema of rows and columns. Semi-structured data, such as JSON or XML, has some structure but fields can vary. Unstructured data, such as images, video and audio, has no defined structure.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d02", "domain": "core", "type": "single",
+      "stem": "A mobile app stores user profiles. Each profile is a document that contains name-value pairs, and some users have extra fields, such as several addresses, that other users do not have.\n\nWhich type of data is this?",
+      "options": [
+        { "id": "a", "text": "Structured" },
+        { "id": "b", "text": "Semi-structured" },
+        { "id": "c", "text": "Unstructured" },
+        { "id": "d", "text": "Columnar" }
+      ],
+      "correct": "b",
+      "explanation": "Documents with name-value pairs whose fields can vary between records are semi-structured data. JSON is the most common format.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d03", "domain": "core", "type": "yesno",
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Video files are an example of unstructured data." },
+        { "id": "s2", "text": "Structured data is typically stored in tables with a fixed schema." },
+        { "id": "s3", "text": "XML documents are an example of unstructured data." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Video is unstructured. Structured data uses tables with a fixed schema. XML, like JSON, is semi-structured.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d04", "domain": "core", "type": "single",
+      "stem": "A data engineer needs a file format for analytics that stores data by column, so that queries that read only a few columns of a very large data set are fast and the files compress well.\n\nWhich file format should the engineer use?",
+      "options": [
+        { "id": "a", "text": "CSV" },
+        { "id": "b", "text": "Parquet" },
+        { "id": "c", "text": "XML" },
+        { "id": "d", "text": "JSON" }
+      ],
+      "correct": "b",
+      "explanation": "Parquet is a columnar format that compresses well and lets queries read only the columns they need. ORC is another columnar format; Avro is row-based.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d05", "domain": "core", "type": "match",
+      "stem": "You need to identify the file format that matches each description.\n\nWhich format should you identify for each description?",
+      "choices": [
+        { "id": "csv", "text": "CSV" },
+        { "id": "avro", "text": "Avro" },
+        { "id": "parquet", "text": "Parquet" },
+        { "id": "json", "text": "JSON" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Plain text in which each field is separated by a comma" },
+        { "id": "t2", "text": "A row-based binary format with a schema header written in JSON" },
+        { "id": "t3", "text": "A columnar format widely used for analytical queries" },
+        { "id": "t4", "text": "A text format of nested objects and arrays, common in web APIs" }
+      ],
+      "map": { "t1": "csv", "t2": "avro", "t3": "parquet", "t4": "json" },
+      "explanation": "CSV is delimited text. Avro is row-based, with its schema in a JSON header and data in binary. Parquet is columnar. JSON uses nested objects and arrays.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d06", "domain": "core", "type": "single",
+      "stem": "A retail company records every sale as it happens in its point-of-sale system. Each sale must be recorded completely or not at all.\n\nWhich type of workload is this?",
+      "options": [
+        { "id": "a", "text": "Transactional (OLTP)" },
+        { "id": "b", "text": "Analytical (OLAP)" },
+        { "id": "c", "text": "Batch analytics" },
+        { "id": "d", "text": "Data visualization" }
+      ],
+      "correct": "a",
+      "explanation": "Online transaction processing (OLTP) systems record business events as they happen, and they rely on transactions that complete fully or not at all.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d07", "domain": "core", "type": "match",
+      "stem": "Transactional systems guarantee ACID properties.\n\nWhich property should you identify for each description?",
+      "choices": [
+        { "id": "a", "text": "Atomicity" },
+        { "id": "c", "text": "Consistency" },
+        { "id": "i", "text": "Isolation" },
+        { "id": "d", "text": "Durability" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "A transfer debits one account and credits another, or does neither." },
+        { "id": "t2", "text": "Once a transaction is committed, it survives a power failure." },
+        { "id": "t3", "text": "Two transactions running at the same time do not see each other's uncommitted changes." },
+        { "id": "t4", "text": "A transaction moves the database from one valid state to another valid state." }
+      ],
+      "map": { "t1": "a", "t2": "d", "t3": "i", "t4": "c" },
+      "explanation": "Atomicity: all or nothing. Consistency: valid state to valid state. Isolation: concurrent transactions do not interfere. Durability: committed changes persist.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d08", "domain": "core", "type": "yesno",
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Analytical workloads are typically optimized for reading and aggregating large volumes of data." },
+        { "id": "s2", "text": "Transactional workloads typically handle many small reads and writes." },
+        { "id": "s3", "text": "A data warehouse is designed mainly for recording individual sales as they happen." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Analytical workloads read and aggregate large data sets. Transactional workloads perform many small, fast reads and writes. A data warehouse supports analytics, not live transaction recording.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d09", "domain": "core", "type": "match",
+      "stem": "You need to assign each task to the correct data role.\n\nWhich role should you assign to each task?",
+      "choices": [
+        { "id": "dba", "text": "Database administrator" },
+        { "id": "de", "text": "Data engineer" },
+        { "id": "da", "text": "Data analyst" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Configure backups and restore a database after a failure" },
+        { "id": "t2", "text": "Build pipelines that ingest and transform data from several sources" },
+        { "id": "t3", "text": "Create reports and dashboards that explain sales trends" },
+        { "id": "t4", "text": "Grant and revoke user permissions on a database" }
+      ],
+      "map": { "t1": "dba", "t2": "de", "t3": "da", "t4": "dba" },
+      "explanation": "Database administrators manage availability, backups, performance and security. Data engineers build and maintain data pipelines. Data analysts explore data and build visualizations and reports.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/"
+    },
+    {
+      "ref": "d10", "domain": "core", "type": "single",
+      "stem": "Which role is primarily responsible for building data models and visualizations that help business users make decisions?",
+      "options": [
+        { "id": "a", "text": "Database administrator" },
+        { "id": "b", "text": "Data engineer" },
+        { "id": "c", "text": "Data analyst" },
+        { "id": "d", "text": "Network administrator" }
+      ],
+      "correct": "c",
+      "explanation": "Data analysts explore and analyse data and build models, reports and visualizations for decision makers.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-roles-responsibilities-world-of-data/"
+    },
+    {
+      "ref": "d11", "domain": "core", "type": "match",
+      "stem": "You need to choose an Azure data store for each use case.\n\nWhich data store should you choose for each use case?",
+      "choices": [
+        { "id": "sql", "text": "Azure SQL Database" },
+        { "id": "cosmos", "text": "Azure Cosmos DB" },
+        { "id": "blob", "text": "Azure Blob Storage" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "An order-processing system with tables, relationships and transactions" },
+        { "id": "t2", "text": "A globally distributed app that stores JSON documents with low latency" },
+        { "id": "t3", "text": "Millions of product photos served to a website" }
+      ],
+      "map": { "t1": "sql", "t2": "cosmos", "t3": "blob" },
+      "explanation": "Relational, transactional data suits Azure SQL Database. Globally distributed document data suits Cosmos DB. Large unstructured files suit Blob Storage.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d12", "domain": "core", "type": "single",
+      "stem": "A data store holds data in a structure that represents entities and the relationships between them, for example people, the companies they work for and who knows whom.\n\nWhich type of data store is this?",
+      "options": [
+        { "id": "a", "text": "A graph database" },
+        { "id": "b", "text": "A key-value store" },
+        { "id": "c", "text": "A column-family store" },
+        { "id": "d", "text": "A file share" }
+      ],
+      "correct": "a",
+      "explanation": "Graph databases store entities as nodes and relationships as edges, which makes them good for querying connections.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "d13", "domain": "core", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "Processing data that has been collected over a period, such as last night's sales, is called [[s1]]. Processing each event as it arrives, such as sensor readings, is called [[s2]].",
+      "slots": {
+        "s1": { "options": ["batch processing", "stream processing", "transaction processing"] },
+        "s2": { "options": ["batch processing", "stream processing", "normalization"] }
+      },
+      "map": { "s1": "batch processing", "s2": "stream processing" },
+      "explanation": "Batch processing handles data collected over time in groups. Stream processing handles each data item, or a small window of items, as it arrives.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/"
+    },
+    {
+      "ref": "r01", "domain": "rel", "type": "single",
+      "stem": "You are designing a relational database. Customer addresses are currently repeated in every order row. You split the data into a Customers table and an Orders table that refers to it.\n\nWhat is this process called?",
+      "options": [
+        { "id": "a", "text": "Normalization" },
+        { "id": "b", "text": "Denormalization" },
+        { "id": "c", "text": "Indexing" },
+        { "id": "d", "text": "Sharding" }
+      ],
+      "correct": "a",
+      "explanation": "Normalization separates entities into their own tables and links them with keys, which reduces duplicated data and update problems.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r02", "domain": "rel", "type": "yesno",
+      "stem": "For each of the following statements about relational databases, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "A primary key uniquely identifies each row in a table." },
+        { "id": "s2", "text": "A foreign key refers to the primary key of another table." },
+        { "id": "s3", "text": "Normalization increases the amount of duplicated data." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Primary keys identify rows uniquely. Foreign keys reference primary keys in other tables. Normalization reduces duplication.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r03", "domain": "rel", "type": "match",
+      "stem": "You need to classify SQL statements.\n\nWhich category should you assign to each statement?",
+      "choices": [
+        { "id": "ddl", "text": "Data Definition Language (DDL)" },
+        { "id": "dml", "text": "Data Manipulation Language (DML)" },
+        { "id": "dcl", "text": "Data Control Language (DCL)" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "CREATE TABLE" },
+        { "id": "t2", "text": "UPDATE" },
+        { "id": "t3", "text": "GRANT" },
+        { "id": "t4", "text": "DROP TABLE" }
+      ],
+      "map": { "t1": "ddl", "t2": "dml", "t3": "dcl", "t4": "ddl" },
+      "explanation": "DDL defines objects (CREATE, ALTER, DROP). DML works with data (SELECT, INSERT, UPDATE, DELETE). DCL manages permissions (GRANT, DENY, REVOKE).",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r04", "domain": "rel", "type": "single",
+      "stem": "You have a table named Products. You need to return the names of all products that cost more than 100.\n\nWhich statement should you use?",
+      "exhibit": "Products\n  ProductID   int\n  Name        nvarchar(100)\n  Price       decimal(10,2)",
+      "options": [
+        { "id": "a", "text": "SELECT Name FROM Products WHERE Price > 100;" },
+        { "id": "b", "text": "UPDATE Products SET Name WHERE Price > 100;" },
+        { "id": "c", "text": "SELECT Products FROM Name WHERE Price > 100;" },
+        { "id": "d", "text": "INSERT INTO Products (Name) WHERE Price > 100;" }
+      ],
+      "correct": "a",
+      "explanation": "SELECT reads data. The FROM clause names the table and the WHERE clause filters the rows.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r05", "domain": "rel", "type": "dropdown",
+      "stem": "You need to complete the statement so that it changes the price of the product that has an ID of 7 to 25.",
+      "template": "[[s1]] Products [[s2]] Price = 25 [[s3]] ProductID = 7;",
+      "slots": {
+        "s1": { "options": ["UPDATE", "SELECT", "INSERT INTO", "ALTER TABLE"] },
+        "s2": { "options": ["SET", "VALUES", "FROM", "ORDER BY"] },
+        "s3": { "options": ["WHERE", "GROUP BY", "HAVING", "JOIN"] }
+      },
+      "map": { "s1": "UPDATE", "s2": "SET", "s3": "WHERE" },
+      "explanation": "UPDATE table SET column = value WHERE condition changes existing rows. Without WHERE, every row would be changed.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r06", "domain": "rel", "type": "match",
+      "stem": "You need to identify the database object that matches each description.\n\nWhich object should you identify for each description?",
+      "choices": [
+        { "id": "view", "text": "View" },
+        { "id": "proc", "text": "Stored procedure" },
+        { "id": "index", "text": "Index" },
+        { "id": "table", "text": "Table" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "A virtual table based on the results of a SELECT query" },
+        { "id": "t2", "text": "Saved SQL code that can take parameters and be run on demand" },
+        { "id": "t3", "text": "A structure that helps queries find rows faster" }
+      ],
+      "map": { "t1": "view", "t2": "proc", "t3": "index" },
+      "explanation": "A view is a virtual table defined by a query. A stored procedure is saved, parameterized SQL code. An index speeds up searches on columns.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r07", "domain": "rel", "type": "single",
+      "stem": "Queries that filter the Orders table by CustomerID are slow. You need to improve their performance without changing the queries.\n\nWhat should you create?",
+      "options": [
+        { "id": "a", "text": "An index on the CustomerID column" },
+        { "id": "b", "text": "A view of the Orders table" },
+        { "id": "c", "text": "A second copy of the Orders table" },
+        { "id": "d", "text": "A GRANT statement" }
+      ],
+      "correct": "a",
+      "explanation": "An index on the filtered column lets the database find matching rows without scanning the whole table.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r08", "domain": "rel", "type": "match",
+      "stem": "You need to recommend a service from the Azure SQL family for each requirement.\n\nWhich service should you recommend for each requirement?",
+      "choices": [
+        { "id": "db", "text": "Azure SQL Database" },
+        { "id": "mi", "text": "Azure SQL Managed Instance" },
+        { "id": "vm", "text": "SQL Server on Azure Virtual Machines" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "A new cloud app needs a fully managed single database with the least administration." },
+        { "id": "t2", "text": "Migrate an on-premises SQL Server instance that uses SQL Server Agent jobs and cross-database queries, with minimal changes and no OS management." },
+        { "id": "t3", "text": "An app needs full control of the operating system and the SQL Server installation." }
+      ],
+      "map": { "t1": "db", "t2": "mi", "t3": "vm" },
+      "explanation": "SQL Database is a fully managed database (PaaS). SQL Managed Instance is a managed instance with near-complete SQL Server compatibility, including SQL Agent and cross-database queries. SQL Server on Azure VMs is IaaS with full control.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "r09", "domain": "rel", "type": "single",
+      "stem": "Your company runs a web application that uses an open-source PostgreSQL database. You need to move the database to Azure as a managed service.\n\nWhich service should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Database for PostgreSQL" },
+        { "id": "b", "text": "Azure SQL Database" },
+        { "id": "c", "text": "Azure Table Storage" },
+        { "id": "d", "text": "Azure Blob Storage" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Database for PostgreSQL is a managed service for the open-source PostgreSQL engine. Azure also offers Azure Database for MySQL.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/"
+    },
+    {
+      "ref": "r10", "domain": "rel", "type": "yesno",
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Azure SQL Database is a platform as a service (PaaS) offering." },
+        { "id": "s2", "text": "With SQL Server on Azure Virtual Machines, you are responsible for patching the operating system." },
+        { "id": "s3", "text": "Azure SQL Managed Instance requires you to install SQL Server yourself." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "SQL Database and SQL Managed Instance are PaaS; Microsoft installs and patches SQL Server. SQL Server on Azure VMs is IaaS, so you manage the OS and SQL Server.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/"
+    },
+    {
+      "ref": "r11", "domain": "rel", "type": "single",
+      "stem": "Several small databases have unpredictable usage: each is busy at different times. You want them to share a pool of resources to keep costs down.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "An elastic pool in Azure SQL Database" },
+        { "id": "b", "text": "SQL Server on Azure Virtual Machines" },
+        { "id": "c", "text": "Azure Table Storage" },
+        { "id": "d", "text": "A Cosmos DB container" }
+      ],
+      "correct": "a",
+      "explanation": "Elastic pools let several Azure SQL databases share a set of resources, which suits databases with varying, unpredictable usage.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/"
+    },
+    {
+      "ref": "n01", "domain": "nonrel", "type": "match",
+      "stem": "You need to choose a blob type for each scenario.\n\nWhich blob type should you choose for each scenario?",
+      "choices": [
+        { "id": "block", "text": "Block blob" },
+        { "id": "page", "text": "Page blob" },
+        { "id": "append", "text": "Append blob" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Store video files that are uploaded once and read many times" },
+        { "id": "t2", "text": "Store virtual hard disks that need random read and write access" },
+        { "id": "t3", "text": "Store log files to which new entries are added at the end" }
+      ],
+      "map": { "t1": "block", "t2": "page", "t3": "append" },
+      "explanation": "Block blobs suit discrete files such as documents and media. Page blobs support random read/write and back VM disks. Append blobs are optimized for appending, such as logging.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/"
+    },
+    {
+      "ref": "n02", "domain": "nonrel", "type": "single",
+      "stem": "Your data lake must support a hierarchical folder structure with directory-level permissions, on top of Azure Blob Storage, for big data analytics.\n\nWhat should you enable?",
+      "options": [
+        { "id": "a", "text": "Azure Data Lake Storage Gen2 (hierarchical namespace)" },
+        { "id": "b", "text": "Azure Files" },
+        { "id": "c", "text": "Azure Table Storage" },
+        { "id": "d", "text": "The archive access tier" }
+      ],
+      "correct": "a",
+      "explanation": "Enabling the hierarchical namespace on a storage account gives Azure Data Lake Storage Gen2: real directories and POSIX-style permissions on Blob Storage.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/"
+    },
+    {
+      "ref": "n03", "domain": "nonrel", "type": "single",
+      "stem": "Several on-premises servers and Azure virtual machines must share the same files by mounting a network share over SMB.\n\nWhich service should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Files" },
+        { "id": "b", "text": "Azure Table Storage" },
+        { "id": "c", "text": "Azure Cosmos DB" },
+        { "id": "d", "text": "Azure Queue Storage" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Files provides fully managed file shares that can be mounted over SMB (and NFS) from Azure and on-premises machines.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/"
+    },
+    {
+      "ref": "n04", "domain": "nonrel", "type": "yesno",
+      "stem": "For each of the following statements about Azure Table Storage, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Table Storage is a NoSQL key-value store." },
+        { "id": "s2", "text": "Each row is identified by a partition key and a row key." },
+        { "id": "s3", "text": "Every row in a table must have exactly the same columns." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Table Storage is a NoSQL key-value (key-attribute) store. Rows are identified by partition key plus row key, and rows in the same table can have different properties.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-non-relational-data-services-azure/"
+    },
+    {
+      "ref": "n05", "domain": "nonrel", "type": "single",
+      "stem": "A gaming company needs a database that replicates data to regions around the world, accepts writes in several regions, and responds in single-digit milliseconds.\n\nWhich service should it use?",
+      "options": [
+        { "id": "a", "text": "Azure Cosmos DB" },
+        { "id": "b", "text": "Azure Files" },
+        { "id": "c", "text": "SQL Server on Azure Virtual Machines" },
+        { "id": "d", "text": "Azure Blob Storage" }
+      ],
+      "correct": "a",
+      "explanation": "Cosmos DB is a globally distributed NoSQL database with multi-region writes and low latency.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/"
+    },
+    {
+      "ref": "n06", "domain": "nonrel", "type": "match",
+      "stem": "You need to choose an Azure Cosmos DB API for each requirement.\n\nWhich API should you choose for each requirement?",
+      "choices": [
+        { "id": "nosql", "text": "API for NoSQL" },
+        { "id": "mongo", "text": "API for MongoDB" },
+        { "id": "cass", "text": "API for Apache Cassandra" },
+        { "id": "gremlin", "text": "API for Apache Gremlin" },
+        { "id": "table", "text": "API for Table" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Move an app that uses MongoDB drivers without rewriting its data access code" },
+        { "id": "t2", "text": "Store and query a social network of people and their relationships as a graph" },
+        { "id": "t3", "text": "Migrate a column-family database that uses CQL" },
+        { "id": "t4", "text": "Build a new app that queries JSON documents with a SQL-like language" }
+      ],
+      "map": { "t1": "mongo", "t2": "gremlin", "t3": "cass", "t4": "nosql" },
+      "explanation": "The MongoDB API works with MongoDB drivers. Gremlin is for graph data. Cassandra uses CQL and a column-family model. The API for NoSQL is the native API, queried with a SQL-like syntax.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/"
+    },
+    {
+      "ref": "n07", "domain": "nonrel", "type": "single",
+      "stem": "An app currently uses Azure Table Storage. It needs global distribution and lower latency, without changing its data access code.\n\nWhat should you recommend?",
+      "options": [
+        { "id": "a", "text": "Azure Cosmos DB for Table" },
+        { "id": "b", "text": "Azure Cosmos DB for Apache Gremlin" },
+        { "id": "c", "text": "Azure SQL Database" },
+        { "id": "d", "text": "Azure Files" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Cosmos DB for Table works with Azure Table Storage SDKs and adds global distribution and performance guarantees.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/"
+    },
+    {
+      "ref": "n08", "domain": "nonrel", "type": "yesno",
+      "stem": "For each of the following statements about Azure Cosmos DB, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Cosmos DB can replicate data to multiple Azure regions." },
+        { "id": "s2", "text": "Cosmos DB requires every item in a container to have the same schema." },
+        { "id": "s3", "text": "Cosmos DB supports more than one API, such as NoSQL and MongoDB." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Cosmos DB is schema-agnostic, supports several APIs, and can replicate data globally.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/"
+    },
+    {
+      "ref": "n09", "domain": "nonrel", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "To store an app's product catalog as JSON documents, use [[s1]]. To store the product images, use [[s2]].",
+      "slots": {
+        "s1": { "options": ["Azure Cosmos DB", "Azure Files", "Azure Queue Storage"] },
+        "s2": { "options": ["Azure Blob Storage", "Azure Table Storage", "Azure SQL Database"] }
+      },
+      "map": { "s1": "Azure Cosmos DB", "s2": "Azure Blob Storage" },
+      "explanation": "Cosmos DB is a document database for JSON data. Blob Storage stores unstructured files such as images.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-non-relational-data-stores-azure/"
+    },
+    {
+      "ref": "x01", "domain": "analytics", "type": "order",
+      "stem": "You are describing a typical large-scale analytics solution to your team.\n\nWhich four stages should you list in sequence?",
+      "items": [
+        { "id": "ingest", "text": "Ingest data from operational sources" },
+        { "id": "store", "text": "Store the data in an analytical data store" },
+        { "id": "model", "text": "Model and aggregate the data" },
+        { "id": "visual", "text": "Visualize the data in reports" },
+        { "id": "backup", "text": "Back up the source databases" },
+        { "id": "normal", "text": "Normalize the report to third normal form" }
+      ],
+      "sequence": ["ingest", "store", "model", "visual"],
+      "explanation": "Data is ingested from sources (with transformation), stored in an analytical store such as a data warehouse or lakehouse, modelled for analysis, and then visualized.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/"
+    },
+    {
+      "ref": "x02", "domain": "analytics", "type": "single",
+      "stem": "You need a service that orchestrates pipelines to copy data from many sources, transform it and load it into an analytical store on a schedule.\n\nWhich service should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Data Factory" },
+        { "id": "b", "text": "Power BI" },
+        { "id": "c", "text": "Azure Files" },
+        { "id": "d", "text": "Azure Cosmos DB" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Data Factory (also available as Data Factory in Microsoft Fabric) creates and schedules data pipelines for extract, transform and load (ETL/ELT).",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/"
+    },
+    {
+      "ref": "x03", "domain": "analytics", "type": "match",
+      "stem": "You need to identify the analytical data store that matches each description.\n\nWhich store should you identify for each description?",
+      "choices": [
+        { "id": "dw", "text": "Data warehouse" },
+        { "id": "lake", "text": "Data lake" },
+        { "id": "lakehouse", "text": "Lakehouse" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "A relational database with tables in a schema optimized for analytical queries" },
+        { "id": "t2", "text": "A file store for large volumes of raw data in many formats" },
+        { "id": "t3", "text": "Files in a data lake with a relational query layer and table semantics on top" }
+      ],
+      "map": { "t1": "dw", "t2": "lake", "t3": "lakehouse" },
+      "explanation": "A data warehouse is a relational store optimized for analytics. A data lake stores files of any format. A lakehouse combines lake storage with relational table features.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/"
+    },
+    {
+      "ref": "x04", "domain": "analytics", "type": "single",
+      "stem": "In a data warehouse, a central table records individual sales with numeric values such as quantity and amount. It is linked to tables that describe products, customers and dates.\n\nWhat is the central table called?",
+      "options": [
+        { "id": "a", "text": "A fact table" },
+        { "id": "b", "text": "A dimension table" },
+        { "id": "c", "text": "A lookup view" },
+        { "id": "d", "text": "A staging file" }
+      ],
+      "correct": "a",
+      "explanation": "In a star schema, the fact table holds the numeric measures of events, and dimension tables describe the entities the facts relate to.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/"
+    },
+    {
+      "ref": "x05", "domain": "analytics", "type": "single",
+      "stem": "Your company wants one software-as-a-service analytics platform that covers data ingestion, a lakehouse, data warehousing, real-time analytics and Power BI reporting, all on a single copy of data in OneLake.\n\nWhich service should you recommend?",
+      "options": [
+        { "id": "a", "text": "Microsoft Fabric" },
+        { "id": "b", "text": "Azure SQL Managed Instance" },
+        { "id": "c", "text": "Azure Table Storage" },
+        { "id": "d", "text": "Azure Files" }
+      ],
+      "correct": "a",
+      "explanation": "Microsoft Fabric is a SaaS analytics platform that brings together data engineering, data warehousing, real-time intelligence and Power BI on OneLake.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/"
+    },
+    {
+      "ref": "x06", "domain": "analytics", "type": "single",
+      "stem": "Data scientists want to process very large data sets with Apache Spark in collaborative notebooks, on a platform built by the original creators of Spark.\n\nWhich service should they use?",
+      "options": [
+        { "id": "a", "text": "Azure Databricks" },
+        { "id": "b", "text": "Azure Database for MySQL" },
+        { "id": "c", "text": "Azure Blob Storage" },
+        { "id": "d", "text": "Power BI Desktop" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Databricks is an Apache Spark-based analytics platform with collaborative notebooks.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/"
+    },
+    {
+      "ref": "x07", "domain": "analytics", "type": "yesno",
+      "stem": "For each of the following statements about batch and streaming data, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Stream processing usually works on individual records or small time windows." },
+        { "id": "s2", "text": "Batch processing is best when results are needed within milliseconds of each event." },
+        { "id": "s3", "text": "Batch processing can handle large volumes of data efficiently at scheduled times." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Streaming handles events as they arrive, with low latency. Batch processing collects data and processes it later, which suits large volumes but adds latency.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/"
+    },
+    {
+      "ref": "x08", "domain": "analytics", "type": "single",
+      "stem": "A factory sends thousands of temperature readings per second. You need to calculate the average temperature over each one-minute window and raise an alert when it goes too high, in real time.\n\nWhich service should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Stream Analytics" },
+        { "id": "b", "text": "Azure SQL Database" },
+        { "id": "c", "text": "Azure Files" },
+        { "id": "d", "text": "Azure Data Box" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Stream Analytics processes streaming data with SQL-like queries over time windows, and sends results to outputs such as alerts or dashboards.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/"
+    },
+    {
+      "ref": "x09", "domain": "analytics", "type": "match",
+      "stem": "You need to identify the service for each part of a real-time analytics solution.\n\nWhich service should you identify for each part?",
+      "choices": [
+        { "id": "eh", "text": "Azure Event Hubs" },
+        { "id": "asa", "text": "Azure Stream Analytics" },
+        { "id": "pbi", "text": "Power BI" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Ingest millions of events per second from devices" },
+        { "id": "t2", "text": "Run continuous queries that aggregate the events" },
+        { "id": "t3", "text": "Show the results on a live dashboard" }
+      ],
+      "map": { "t1": "eh", "t2": "asa", "t3": "pbi" },
+      "explanation": "Event Hubs ingests high volumes of events. Stream Analytics processes them continuously. Power BI visualizes the results.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/"
+    },
+    {
+      "ref": "x10", "domain": "analytics", "type": "single",
+      "stem": "In Microsoft Fabric, which capability is designed for ingesting, analysing and acting on streaming event data in real time?",
+      "options": [
+        { "id": "a", "text": "Real-Time Intelligence" },
+        { "id": "b", "text": "Paginated reports" },
+        { "id": "c", "text": "Azure SQL Managed Instance" },
+        { "id": "d", "text": "Azure Files" }
+      ],
+      "correct": "a",
+      "explanation": "Real-Time Intelligence in Microsoft Fabric provides eventstreams for ingestion, KQL databases for analysis, and alerts and dashboards for real-time data.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-stream-processing/"
+    },
+    {
+      "ref": "x11", "domain": "analytics", "type": "match",
+      "stem": "You need to choose the Power BI component for each task.\n\nWhich component should you choose for each task?",
+      "choices": [
+        { "id": "desktop", "text": "Power BI Desktop" },
+        { "id": "service", "text": "Power BI service" },
+        { "id": "mobile", "text": "Power BI mobile app" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Build a data model and design a report on a Windows computer" },
+        { "id": "t2", "text": "Publish and share a dashboard with colleagues in a web browser" },
+        { "id": "t3", "text": "View a dashboard on a phone while travelling" }
+      ],
+      "map": { "t1": "desktop", "t2": "service", "t3": "mobile" },
+      "explanation": "Reports are typically authored in Power BI Desktop, published and shared in the Power BI service, and consumed on phones with the mobile app.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/"
+    },
+    {
+      "ref": "x12", "domain": "analytics", "type": "match",
+      "stem": "You need to choose a visualization for each requirement.\n\nWhich visualization should you choose for each requirement?",
+      "choices": [
+        { "id": "line", "text": "Line chart" },
+        { "id": "bar", "text": "Bar or column chart" },
+        { "id": "pie", "text": "Pie chart" },
+        { "id": "card", "text": "Card" },
+        { "id": "map", "text": "Map" },
+        { "id": "scatter", "text": "Scatter chart" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Show how monthly revenue changed over two years" },
+        { "id": "t2", "text": "Show a single key number, such as total sales this year" },
+        { "id": "t3", "text": "Show sales by country on a world view" },
+        { "id": "t4", "text": "Show whether advertising spend and sales are related" }
+      ],
+      "map": { "t1": "line", "t2": "card", "t3": "map", "t4": "scatter" },
+      "explanation": "Line charts show trends over time. Cards show a single value. Maps show geographic data. Scatter charts show the relationship between two numeric values.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/"
+    },
+    {
+      "ref": "x13", "domain": "analytics", "type": "yesno",
+      "stem": "For each of the following statements about data models in Power BI, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Relationships connect tables in a data model." },
+        { "id": "s2", "text": "A measure is a calculation, such as a total or average, that is evaluated when it is used in a visual." },
+        { "id": "s3", "text": "A hierarchy, such as Year > Quarter > Month, lets users drill down into data." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": true },
+      "explanation": "Power BI data models use tables connected by relationships, measures (calculations evaluated in context), and hierarchies for drill-down.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/"
+    },
+    {
+      "ref": "x14", "domain": "analytics", "type": "single",
+      "stem": "A report must compare the total sales of ten product categories side by side.\n\nWhich visualization is most appropriate?",
+      "options": [
+        { "id": "a", "text": "A bar or column chart" },
+        { "id": "b", "text": "A card" },
+        { "id": "c", "text": "A line chart" },
+        { "id": "d", "text": "A map" }
+      ],
+      "correct": "a",
+      "explanation": "Bar and column charts are best for comparing values across categories.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-fundamentals-data-visualization/"
+    },
+    {
+      "ref": "x15", "domain": "analytics", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "In a star schema, the table that stores product names and categories is a [[s1]] table, and the table that stores each sale with its quantity and amount is a [[s2]] table.",
+      "slots": {
+        "s1": { "options": ["dimension", "fact", "staging"] },
+        "s2": { "options": ["dimension", "fact", "lookup"] }
+      },
+      "map": { "s1": "dimension", "s2": "fact" },
+      "explanation": "Dimension tables describe entities (products, customers, dates). Fact tables record events with numeric measures.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/examine-components-of-modern-data-warehouse/"
+    },
+    {
+      "ref": "d14", "domain": "core", "type": "single",
+      "stem": "Which statement describes a key-value store?",
+      "options": [
+        { "id": "a", "text": "Each item is retrieved by a unique key, and the value can be any data." },
+        { "id": "b", "text": "Data is stored in tables with fixed columns and enforced relationships." },
+        { "id": "c", "text": "Data is stored as nodes and edges." },
+        { "id": "d", "text": "Data is stored as files in folders on an SMB share." }
+      ],
+      "correct": "a",
+      "explanation": "A key-value store looks up each value by a unique key. The store does not interpret the value. Azure Table Storage and Cosmos DB for Table are examples.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-core-data-concepts/"
+    },
+    {
+      "ref": "r12", "domain": "rel", "type": "single",
+      "stem": "You need to combine rows from the Orders table and the Customers table so that each order is shown with the name of its customer.\n\nWhich SQL clause should you use?",
+      "options": [
+        { "id": "a", "text": "JOIN" },
+        { "id": "b", "text": "GROUP BY" },
+        { "id": "c", "text": "ORDER BY" },
+        { "id": "d", "text": "GRANT" }
+      ],
+      "correct": "a",
+      "explanation": "A JOIN combines rows from two or more tables based on a related column, such as CustomerID.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-relational-data-offerings/"
+    },
+    {
+      "ref": "ds1-1", "domain": "rel", "type": "solution", "set": "migrate-sql", "order": 1,
+      "goal": "Your company has an on-premises SQL Server instance with several databases. The databases use SQL Server Agent jobs and cross-database queries.\n\nYou need to move the databases to Azure with as few code changes as possible. Your team must not have to manage the operating system.",
+      "stem": "You migrate the databases to Azure SQL Managed Instance.",
+      "correct": "yes",
+      "explanation": "SQL Managed Instance has near-complete compatibility with SQL Server, including SQL Server Agent and cross-database queries, and Microsoft manages the operating system.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/"
+    },
+    {
+      "ref": "ds1-2", "domain": "rel", "type": "solution", "set": "migrate-sql", "order": 2,
+      "goal": "Your company has an on-premises SQL Server instance with several databases. The databases use SQL Server Agent jobs and cross-database queries.\n\nYou need to move the databases to Azure with as few code changes as possible. Your team must not have to manage the operating system.",
+      "stem": "You migrate the databases to SQL Server on Azure Virtual Machines.",
+      "correct": "no",
+      "explanation": "SQL Server on Azure VMs is compatible, but it is IaaS: your team would manage the operating system.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/"
+    },
+    {
+      "ref": "ds1-3", "domain": "rel", "type": "solution", "set": "migrate-sql", "order": 3,
+      "goal": "Your company has an on-premises SQL Server instance with several databases. The databases use SQL Server Agent jobs and cross-database queries.\n\nYou need to move the databases to Azure with as few code changes as possible. Your team must not have to manage the operating system.",
+      "stem": "You migrate each database to a separate single database in Azure SQL Database.",
+      "correct": "no",
+      "explanation": "Azure SQL Database single databases do not support SQL Server Agent or cross-database queries in the same way, so code changes would be needed.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/explore-provision-deploy-relational-database-offerings-azure/"
+    }
+  ]
+}

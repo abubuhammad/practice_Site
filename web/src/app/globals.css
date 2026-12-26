@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", "Segoe UI Web", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --color-ink: #1b1b1b;
+  --color-muted: #5c5c5c;
+  --color-line: #d6d6d6;
+  --color-paper: #ffffff;
+  --color-wash: #f3f4f6;
+  --color-brand: #1b5fae;
+  --color-brand-dark: #144a8a;
+  --color-ok: #107c10;
+  --color-bad: #c50f1f;
+  --color-warn: #b35c00;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:bg-wash;
+}
+@utility btn-danger {
+  @apply btn bg-bad text-white hover:opacity-90;
+}
+@utility input {
+  @apply w-full rounded-sm border border-line bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
+}
+@utility label {
+  @apply mb-1 block text-sm font-semibold;
+}
+@utility card {
+  @apply rounded-md border border-line bg-white;
+}
+
+/* ---------------------------------------------------------------- exam delivery */
+
+.exam-root {
+  --exam-bg: #ffffff;
+  --exam-fg: #1b1b1b;
+  --exam-muted: #5c5c5c;
+  --exam-box: #ffffff;
+  --exam-box-line: #c8c8c8;
+  --exam-select: #1b5fae;
+  --exam-time: #2e8540;
+  background: var(--exam-bg);
+  color: var(--exam-fg);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.exam-root[data-scheme="dark"] {
+  --exam-bg: #000000;
+  --exam-fg: #ffffff;
+  --exam-muted: #d0d0d0;
+  --exam-box: #000000;
+  --exam-box-line: #8a8a8a;
+  --exam-select: #ffd800;
+  --exam-time: #6fdc6f;
+}
+.exam-root[data-scheme="cream"] {
+  --exam-bg: #fffbe6;
+  --exam-fg: #1b1b1b;
+  --exam-muted: #4a4a4a;
+  --exam-box: #fffdf2;
+  --exam-box-line: #bfb68f;
+  --exam-select: #1b5fae;
+  --exam-time: #2e7d32;
+}
+.exam-root[data-scheme="blue"] {
+  --exam-bg: #e8f0fb;
+  --exam-fg: #0d1b2a;
+  --exam-muted: #34495e;
+  --exam-box: #f6f9ff;
+  --exam-box-line: #9db4d6;
+  --exam-select: #0b4f9c;
+  --exam-time: #1d7a35;
+}
+.exam-root textarea,
+.exam-root input[type="text"] {
+  user-select: text;
+  -webkit-user-select: text;
+}
+.exam-option {
+  border: 1px solid var(--exam-box-line);
+  background: var(--exam-box);
+}
+.exam-option[data-selected="true"] {
+  border-color: var(--exam-select);
+  box-shadow: 0 0 0 1px var(--exam-select);
+}
+.exam-muted {
+  color: var(--exam-muted);
+}
+@utility exam-tool {
+  @apply flex flex-col items-center gap-1 px-2 text-xs;
+}
+.exam-tool:disabled {
+  opacity: 0.4;
+}
+.exam-tool span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@utility exam-circle {
+  @apply flex h-9 w-9 items-center justify-center rounded-full border-2;
+  border-color: var(--exam-fg);
+}
+.watermark {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.035;
+  overflow: hidden;
+}
+@media print {
+  .exam-root {
+    display: none !important;
+  }
+}

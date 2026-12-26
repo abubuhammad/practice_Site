@@ -1,0 +1,1010 @@
+{
+  "exam": {
+    "code": "AZ-900",
+    "title": "Microsoft Azure Fundamentals",
+    "level": "fundamentals",
+    "description": "Practice for the Azure Fundamentals certification: cloud concepts, Azure architecture and services, and Azure management and governance. Original practice questions written from the official skills outline.",
+    "durationMinutes": 45,
+    "seatMinutes": 65,
+    "questionCount": 45,
+    "passingScore": 700,
+    "domains": [
+      { "key": "cloud", "name": "Describe cloud concepts", "min": 25, "max": 30 },
+      { "key": "arch", "name": "Describe Azure architecture and services", "min": 35, "max": 40 },
+      { "key": "gov", "name": "Describe Azure management and governance", "min": 30, "max": 35 }
+    ],
+    "solutionSets": 1,
+    "caseStudies": 0,
+    "maxStrikes": 3,
+    "published": true
+  },
+  "caseStudies": [],
+  "questions": [
+    {
+      "ref": "c01", "domain": "cloud", "type": "single",
+      "stem": "Your company runs a payroll application on servers that it owns in its own datacenter. The company plans to move the application to Azure virtual machines.\n\nUnder the shared responsibility model, which task remains the responsibility of your company after the move?",
+      "options": [
+        { "id": "a", "text": "Replacing failed physical disks in the host servers" },
+        { "id": "b", "text": "Applying operating system updates to the virtual machines" },
+        { "id": "c", "text": "Maintaining the physical network inside the datacenter" },
+        { "id": "d", "text": "Providing power and cooling for the host servers" }
+      ],
+      "correct": "b",
+      "explanation": "With infrastructure as a service (IaaS), Microsoft looks after the physical hosts, network and datacenter. The customer still manages the operating system, including updates, plus applications, data, identities and devices.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/"
+    },
+    {
+      "ref": "c02", "domain": "cloud", "type": "yesno",
+      "stem": "For each of the following statements about the shared responsibility model, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "For software as a service (SaaS), the customer is responsible for the information and data stored in the service." },
+        { "id": "s2", "text": "For platform as a service (PaaS), the customer is responsible for patching the operating system." },
+        { "id": "s3", "text": "For all cloud service types, the cloud provider is responsible for the physical datacenter." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "The customer always owns its data, devices, accounts and identities, whatever the service type. In PaaS the provider manages the operating system. The physical datacenter is always the provider's responsibility.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/"
+    },
+    {
+      "ref": "c03", "domain": "cloud", "type": "single",
+      "stem": "A company must keep some workloads in its own datacenter for regulatory reasons, and it wants to run other workloads in Azure. Both environments must work together as one solution.\n\nWhich cloud model should the company use?",
+      "options": [
+        { "id": "a", "text": "Public cloud" },
+        { "id": "b", "text": "Private cloud" },
+        { "id": "c", "text": "Hybrid cloud" },
+        { "id": "d", "text": "Community cloud" }
+      ],
+      "correct": "c",
+      "explanation": "A hybrid cloud combines a private (on-premises) environment and a public cloud, so workloads can run where they need to while working together.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/"
+    },
+    {
+      "ref": "c04", "domain": "cloud", "type": "match",
+      "stem": "You need to identify the cloud model that matches each description.\n\nWhich cloud model should you identify for each description?",
+      "choices": [
+        { "id": "pub", "text": "Public cloud" },
+        { "id": "priv", "text": "Private cloud" },
+        { "id": "hyb", "text": "Hybrid cloud" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Resources are used by a single organization and the organization keeps complete control over the hardware." },
+        { "id": "t2", "text": "No capital expenditure is needed to scale up, and resources are shared with other customers of the provider." },
+        { "id": "t3", "text": "An organization can keep sensitive data on-premises while bursting to a provider's datacenter during peak demand." }
+      ],
+      "map": { "t1": "priv", "t2": "pub", "t3": "hyb" },
+      "explanation": "A private cloud is used by one organization, which controls it fully. A public cloud is owned by a provider and shared by many customers, with no up-front hardware cost. A hybrid cloud combines both.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/"
+    },
+    {
+      "ref": "c05", "domain": "cloud", "type": "single",
+      "stem": "Your finance department wants to stop buying servers years in advance and wants to pay only for the IT resources it actually uses each month.\n\nWhich cloud benefit meets this requirement?",
+      "options": [
+        { "id": "a", "text": "The consumption-based model" },
+        { "id": "b", "text": "Geo-distribution" },
+        { "id": "c", "text": "Fault tolerance" },
+        { "id": "d", "text": "Disaster recovery" }
+      ],
+      "correct": "a",
+      "explanation": "In the consumption-based model you pay only for the resources you use, as an operational expense, rather than buying capacity up front as a capital expense.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/"
+    },
+    {
+      "ref": "c06", "domain": "cloud", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "Buying servers for your own datacenter is an example of [[s1]], while paying monthly for Azure virtual machines is an example of [[s2]].",
+      "slots": {
+        "s1": { "options": ["capital expenditure (CapEx)", "operational expenditure (OpEx)", "a consumption-based model"] },
+        "s2": { "options": ["capital expenditure (CapEx)", "operational expenditure (OpEx)", "a fixed-cost model"] }
+      },
+      "map": { "s1": "capital expenditure (CapEx)", "s2": "operational expenditure (OpEx)" },
+      "explanation": "CapEx is up-front spending on physical infrastructure that is then depreciated. OpEx is spending on services as you use them, which is how cloud services are billed.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/"
+    },
+    {
+      "ref": "c07", "domain": "cloud", "type": "single",
+      "stem": "A company runs a batch job on Azure virtual machines for several hours each night. The job can be interrupted and restarted at any time without causing problems.\n\nWhich pricing option provides the lowest cost for these virtual machines?",
+      "options": [
+        { "id": "a", "text": "Pay-as-you-go" },
+        { "id": "b", "text": "Spot virtual machines" },
+        { "id": "c", "text": "Dedicated hosts" },
+        { "id": "d", "text": "A Standard support plan" }
+      ],
+      "correct": "b",
+      "explanation": "Spot virtual machines use unused Azure capacity at a large discount, but Azure can evict them at any time. They suit interruptible workloads such as batch processing.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
+    },
+    {
+      "ref": "c08", "domain": "cloud", "type": "multi",
+      "stem": "You are describing serverless computing to your team.\n\nWhich two statements describe serverless computing? Each correct answer presents a complete solution.",
+      "options": [
+        { "id": "a", "text": "You are billed only when your code runs." },
+        { "id": "b", "text": "You must choose and manage the operating system of the servers." },
+        { "id": "c", "text": "The cloud provider automatically scales the resources to meet demand." },
+        { "id": "d", "text": "You must reserve capacity for one or three years." },
+        { "id": "e", "text": "Your code runs on a single dedicated physical server." }
+      ],
+      "correct": ["a", "c"],
+      "explanation": "With serverless computing, such as Azure Functions, the provider manages the servers and scales automatically, and you typically pay only for execution time.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/"
+    },
+    {
+      "ref": "c09", "domain": "cloud", "type": "single",
+      "stem": "An online store expects ten times its normal traffic during a three-day sale. The store must automatically add resources during the sale and remove them afterwards.\n\nWhich cloud benefit does this describe?",
+      "options": [
+        { "id": "a", "text": "High availability" },
+        { "id": "b", "text": "Elasticity" },
+        { "id": "c", "text": "Predictability" },
+        { "id": "d", "text": "Governance" }
+      ],
+      "correct": "b",
+      "explanation": "Elasticity is the ability to add or remove resources automatically as demand changes, so you only pay for extra capacity while you need it.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/"
+    },
+    {
+      "ref": "c10", "domain": "cloud", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "Adding more CPU and memory to an existing virtual machine is called [[s1]]. Adding more virtual machines to share the load is called [[s2]].",
+      "slots": {
+        "s1": { "options": ["scaling up (vertical scaling)", "scaling out (horizontal scaling)", "load balancing"] },
+        "s2": { "options": ["scaling up (vertical scaling)", "scaling out (horizontal scaling)", "geo-replication"] }
+      },
+      "map": { "s1": "scaling up (vertical scaling)", "s2": "scaling out (horizontal scaling)" },
+      "explanation": "Vertical scaling (up or down) changes the capability of a single resource. Horizontal scaling (out or in) changes the number of resources.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/"
+    },
+    {
+      "ref": "c11", "domain": "cloud", "type": "single",
+      "stem": "Your manager asks which cloud benefit means that an application keeps working, with minimal downtime, even when some components fail.\n\nWhich benefit should you identify?",
+      "options": [
+        { "id": "a", "text": "High availability" },
+        { "id": "b", "text": "Scalability" },
+        { "id": "c", "text": "Manageability" },
+        { "id": "d", "text": "Predictability" }
+      ],
+      "correct": "a",
+      "explanation": "High availability means keeping a service available with as little downtime as possible, even when components fail. Azure service level agreements (SLAs) describe the guaranteed availability.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/"
+    },
+    {
+      "ref": "c12", "domain": "cloud", "type": "yesno",
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Cost predictability in the cloud is helped by tools such as the pricing calculator and budgets." },
+        { "id": "s2", "text": "Reliability is the ability of a system to recover from failures and continue to function." },
+        { "id": "s3", "text": "Performance predictability means that the price of a service never changes." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Predictability covers both cost (forecasting with the pricing calculator, budgets and cost analysis) and performance (getting the resources you need, for example through autoscaling). Reliability is the ability to recover from failures.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/"
+    },
+    {
+      "ref": "c13", "domain": "cloud", "type": "single",
+      "stem": "A company wants to ensure that all new resources follow corporate standards, and that resources that drift from those standards are reported automatically.\n\nWhich benefit of using cloud services does this describe?",
+      "options": [
+        { "id": "a", "text": "Security and governance" },
+        { "id": "b", "text": "Elasticity" },
+        { "id": "c", "text": "Geo-distribution" },
+        { "id": "d", "text": "Scalability" }
+      ],
+      "correct": "a",
+      "explanation": "Cloud governance features, such as templates and policies, help keep deployments compliant with corporate standards and can audit and flag resources that are out of compliance.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/"
+    },
+    {
+      "ref": "c14", "domain": "cloud", "type": "match",
+      "stem": "You need to identify the cloud service type for each scenario.\n\nWhich service type should you identify for each scenario?",
+      "choices": [
+        { "id": "iaas", "text": "Infrastructure as a service (IaaS)" },
+        { "id": "paas", "text": "Platform as a service (PaaS)" },
+        { "id": "saas", "text": "Software as a service (SaaS)" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Move existing servers to the cloud with as few changes as possible (lift-and-shift)." },
+        { "id": "t2", "text": "Give developers a managed environment to build and deploy web apps without managing servers." },
+        { "id": "t3", "text": "Provide staff with email and online office apps that the provider fully manages." }
+      ],
+      "map": { "t1": "iaas", "t2": "paas", "t3": "saas" },
+      "explanation": "Lift-and-shift migrations suit IaaS. Managed development platforms are PaaS. Complete applications delivered over the internet, such as email, are SaaS.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"
+    },
+    {
+      "ref": "c15", "domain": "cloud", "type": "single",
+      "stem": "Which cloud service type gives the customer the most control over the computing environment, including the operating system?",
+      "options": [
+        { "id": "a", "text": "Software as a service (SaaS)" },
+        { "id": "b", "text": "Platform as a service (PaaS)" },
+        { "id": "c", "text": "Infrastructure as a service (IaaS)" },
+        { "id": "d", "text": "Serverless functions" }
+      ],
+      "correct": "c",
+      "explanation": "IaaS is the most flexible service type: the provider supplies the hardware, and the customer controls the operating system, configuration and software.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"
+    },
+    {
+      "ref": "c16", "domain": "cloud", "type": "single",
+      "stem": "Your company uses Microsoft 365 for email and documents.\n\nWhich cloud service type is Microsoft 365?",
+      "options": [
+        { "id": "a", "text": "Infrastructure as a service (IaaS)" },
+        { "id": "b", "text": "Platform as a service (PaaS)" },
+        { "id": "c", "text": "Software as a service (SaaS)" },
+        { "id": "d", "text": "Private cloud" }
+      ],
+      "correct": "c",
+      "explanation": "Microsoft 365 is a complete application that users consume over the internet, which makes it SaaS.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"
+    },
+    {
+      "ref": "c17", "domain": "cloud", "type": "yesno",
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Azure App Service is an example of platform as a service (PaaS)." },
+        { "id": "s2", "text": "With PaaS, the customer manages the physical servers that run the platform." },
+        { "id": "s3", "text": "Azure Virtual Machines is an example of infrastructure as a service (IaaS)." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "App Service is a PaaS offering; the provider manages the servers, operating system and runtime. Azure Virtual Machines is IaaS.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/"
+    },
+    {
+      "ref": "a01", "domain": "arch", "type": "single",
+      "stem": "You plan to deploy an application to an Azure region. The application must remain available if a single datacenter in the region fails.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Availability zones" },
+        { "id": "b", "text": "Resource groups" },
+        { "id": "c", "text": "Management groups" },
+        { "id": "d", "text": "Azure Policy" }
+      ],
+      "correct": "a",
+      "explanation": "Availability zones are physically separate datacenters within a region, each with independent power, cooling and networking. Spreading resources across zones protects against a datacenter failure.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "ref": "a02", "domain": "arch", "type": "yesno",
+      "stem": "For each of the following statements about Azure regions, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Most Azure regions are paired with another region in the same geography." },
+        { "id": "s2", "text": "During planned maintenance, Azure updates both regions in a pair at the same time." },
+        { "id": "s3", "text": "Azure Government is an example of a sovereign region." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Region pairs are in the same geography, and planned updates are rolled out to one region of a pair at a time to limit downtime. Sovereign regions, such as Azure Government and Azure operated by 21Vianet in China, are isolated from the main Azure cloud.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "ref": "a03", "domain": "arch", "type": "single",
+      "stem": "A US government agency needs Azure services that are physically isolated from other customers and operated by screened personnel.\n\nWhat should the agency use?",
+      "options": [
+        { "id": "a", "text": "An availability zone" },
+        { "id": "b", "text": "A sovereign region such as Azure Government" },
+        { "id": "c", "text": "A region pair" },
+        { "id": "d", "text": "A management group" }
+      ],
+      "correct": "b",
+      "explanation": "Azure Government regions are sovereign regions for US government agencies and their partners. They are physically isolated and operated by screened US personnel.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "ref": "a04", "domain": "arch", "type": "order",
+      "stem": "You need to describe the Azure resource hierarchy, from the broadest scope to the narrowest.\n\nWhich four items should you list in sequence?",
+      "items": [
+        { "id": "mg", "text": "Management groups" },
+        { "id": "sub", "text": "Subscriptions" },
+        { "id": "rg", "text": "Resource groups" },
+        { "id": "res", "text": "Resources" },
+        { "id": "az", "text": "Availability zones" },
+        { "id": "tag", "text": "Tags" }
+      ],
+      "sequence": ["mg", "sub", "rg", "res"],
+      "explanation": "Management groups contain subscriptions, subscriptions contain resource groups, and resource groups contain resources. Policies and access assigned at a higher level are inherited by the levels below.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "ref": "a05", "domain": "arch", "type": "yesno",
+      "stem": "For each of the following statements about resource groups, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "A resource can belong to more than one resource group at the same time." },
+        { "id": "s2", "text": "Resources in a resource group can be in different Azure regions." },
+        { "id": "s3", "text": "Deleting a resource group deletes all the resources in it." }
+      ],
+      "values": { "s1": false, "s2": true, "s3": true },
+      "explanation": "Each resource belongs to exactly one resource group. Resource groups can hold resources from different regions. Deleting a resource group deletes everything inside it.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "ref": "a06", "domain": "arch", "type": "single",
+      "stem": "Your company wants separate invoices for the marketing department and the engineering department, and it wants to apply different access policies to each department's resources.\n\nWhat should you create for each department?",
+      "options": [
+        { "id": "a", "text": "A separate subscription" },
+        { "id": "b", "text": "A separate availability zone" },
+        { "id": "c", "text": "A separate virtual network" },
+        { "id": "d", "text": "A separate resource lock" }
+      ],
+      "correct": "a",
+      "explanation": "A subscription is both a billing boundary (it produces its own bill) and an access control boundary, so separate subscriptions give separate invoices and policies.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "ref": "a07", "domain": "arch", "type": "single",
+      "stem": "Your organization has 20 subscriptions. You need to apply the same Azure Policy definitions to all of them with the least administrative effort.\n\nWhat should you do?",
+      "options": [
+        { "id": "a", "text": "Assign the policies to a management group that contains the subscriptions." },
+        { "id": "b", "text": "Assign the policies to each resource group in each subscription." },
+        { "id": "c", "text": "Add a tag to every resource." },
+        { "id": "d", "text": "Create a resource lock on each subscription." }
+      ],
+      "correct": "a",
+      "explanation": "Management groups organize subscriptions. Policies and role assignments made at a management group are inherited by every subscription in it.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/"
+    },
+    {
+      "ref": "a08", "domain": "arch", "type": "match",
+      "stem": "You need to recommend a compute option for each requirement.\n\nWhich compute option should you recommend for each requirement?",
+      "choices": [
+        { "id": "vm", "text": "Azure Virtual Machines" },
+        { "id": "fn", "text": "Azure Functions" },
+        { "id": "aci", "text": "Azure Container Instances" },
+        { "id": "avd", "text": "Azure Virtual Desktop" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Run a small piece of code each time a file is uploaded, and pay only while the code runs." },
+        { "id": "t2", "text": "Run a legacy application that needs full control of a customized operating system." },
+        { "id": "t3", "text": "Run a single container quickly without managing virtual machines or an orchestrator." },
+        { "id": "t4", "text": "Give remote employees a full Windows desktop that runs in the cloud." }
+      ],
+      "map": { "t1": "fn", "t2": "vm", "t3": "aci", "t4": "avd" },
+      "explanation": "Azure Functions runs event-driven code on a serverless model. Virtual machines give full operating system control. Container Instances is the simplest way to run a container in Azure. Azure Virtual Desktop delivers desktops and apps from the cloud.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a09", "domain": "arch", "type": "single",
+      "stem": "You need to run a group of identical virtual machines that automatically increases and decreases in number based on CPU load.\n\nWhich Azure service should you use?",
+      "options": [
+        { "id": "a", "text": "Availability sets" },
+        { "id": "b", "text": "Virtual Machine Scale Sets" },
+        { "id": "c", "text": "Azure Virtual Desktop" },
+        { "id": "d", "text": "Azure Dedicated Host" }
+      ],
+      "correct": "b",
+      "explanation": "Virtual Machine Scale Sets create and manage a group of identical, load-balanced virtual machines and can scale the number of instances automatically.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a10", "domain": "arch", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "An availability set protects virtual machines from hardware failures by spreading them across [[s1]], and from planned maintenance by spreading them across [[s2]].",
+      "slots": {
+        "s1": { "options": ["fault domains", "update domains", "regions", "subscriptions"] },
+        "s2": { "options": ["fault domains", "update domains", "region pairs", "resource groups"] }
+      },
+      "map": { "s1": "fault domains", "s2": "update domains" },
+      "explanation": "Fault domains group VMs that share power and network hardware. Update domains group VMs that can be rebooted together during planned maintenance.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a11", "domain": "arch", "type": "multi",
+      "stem": "You are planning to create an Azure virtual machine.\n\nWhich three resources are required for the virtual machine? Each correct answer presents part of the solution.",
+      "options": [
+        { "id": "a", "text": "A virtual network" },
+        { "id": "b", "text": "A network interface" },
+        { "id": "c", "text": "A managed disk for the operating system" },
+        { "id": "d", "text": "An Azure Bastion host" },
+        { "id": "e", "text": "A management group" }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "A virtual machine needs at least an operating system disk, a network interface and a virtual network (subnet). A public IP address and Bastion are optional.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a12", "domain": "arch", "type": "single",
+      "stem": "Your company has two Azure virtual networks in different regions. Virtual machines in the two networks must communicate privately over the Microsoft backbone network.\n\nWhat should you configure?",
+      "options": [
+        { "id": "a", "text": "Virtual network peering" },
+        { "id": "b", "text": "Azure DNS" },
+        { "id": "c", "text": "A public endpoint" },
+        { "id": "d", "text": "A resource lock" }
+      ],
+      "correct": "a",
+      "explanation": "Virtual network peering, including global peering between regions, connects virtual networks privately through the Microsoft backbone network.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a13", "domain": "arch", "type": "single",
+      "stem": "Your company needs a private connection between its on-premises network and Azure. The traffic must not travel over the public internet.\n\nWhat should you recommend?",
+      "options": [
+        { "id": "a", "text": "Azure ExpressRoute" },
+        { "id": "b", "text": "A site-to-site VPN through Azure VPN Gateway" },
+        { "id": "c", "text": "A point-to-site VPN" },
+        { "id": "d", "text": "Azure DNS" }
+      ],
+      "correct": "a",
+      "explanation": "ExpressRoute uses a private connection through a connectivity provider and does not go over the public internet. VPN Gateway connections are encrypted but do travel over the internet.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a14", "domain": "arch", "type": "match",
+      "stem": "You need to choose a connectivity option for each requirement.\n\nWhich option should you choose for each requirement?",
+      "choices": [
+        { "id": "s2s", "text": "Site-to-site VPN" },
+        { "id": "p2s", "text": "Point-to-site VPN" },
+        { "id": "er", "text": "ExpressRoute" },
+        { "id": "peer", "text": "Virtual network peering" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "A single employee connects a laptop to an Azure virtual network from home." },
+        { "id": "t2", "text": "A branch office connects its whole network to Azure over an encrypted internet tunnel." },
+        { "id": "t3", "text": "A bank needs a dedicated private connection with predictable performance." },
+        { "id": "t4", "text": "Two Azure virtual networks need to communicate with each other." }
+      ],
+      "map": { "t1": "p2s", "t2": "s2s", "t3": "er", "t4": "peer" },
+      "explanation": "Point-to-site connects individual devices. Site-to-site connects a whole on-premises network over the internet. ExpressRoute is a private dedicated connection. Peering connects virtual networks.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a15", "domain": "arch", "type": "yesno",
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Azure DNS can host the DNS records for a domain name." },
+        { "id": "s2", "text": "You can buy (register) a new domain name directly in Azure DNS." },
+        { "id": "s3", "text": "A private endpoint gives an Azure service a private IP address from your virtual network." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Azure DNS hosts DNS zones and records but does not register domain names. A private endpoint uses a private IP address from your virtual network, so traffic to the service stays off the public internet.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "a16", "domain": "arch", "type": "single",
+      "stem": "You need to store millions of images and videos that a website serves to users over HTTPS.\n\nWhich Azure Storage service should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Blob Storage" },
+        { "id": "b", "text": "Azure Queue Storage" },
+        { "id": "c", "text": "Azure Table Storage" },
+        { "id": "d", "text": "Azure Disk Storage" }
+      ],
+      "correct": "a",
+      "explanation": "Blob Storage is object storage for large amounts of unstructured data, such as images, video and documents, accessible over HTTP or HTTPS.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a17", "domain": "arch", "type": "match",
+      "stem": "You need to choose an Azure Storage service for each requirement.\n\nWhich service should you choose for each requirement?",
+      "choices": [
+        { "id": "blob", "text": "Blob Storage" },
+        { "id": "files", "text": "Azure Files" },
+        { "id": "queue", "text": "Queue Storage" },
+        { "id": "disk", "text": "Disk Storage" },
+        { "id": "table", "text": "Table Storage" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "A file share that several virtual machines mount by using SMB." },
+        { "id": "t2", "text": "Messages passed between application components for later processing." },
+        { "id": "t3", "text": "Block-level storage volumes for Azure virtual machines." },
+        { "id": "t4", "text": "A NoSQL store of structured key-attribute data." }
+      ],
+      "map": { "t1": "files", "t2": "queue", "t3": "disk", "t4": "table" },
+      "explanation": "Azure Files provides SMB and NFS file shares. Queue Storage stores messages. Disk Storage provides VM disks. Table Storage is a NoSQL key-attribute store.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a18", "domain": "arch", "type": "single",
+      "stem": "Your company must keep audit files for seven years. The files will almost never be read, and a delay of several hours to read them is acceptable.\n\nWhich access tier minimizes storage costs?",
+      "options": [
+        { "id": "a", "text": "Hot" },
+        { "id": "b", "text": "Cool" },
+        { "id": "c", "text": "Cold" },
+        { "id": "d", "text": "Archive" }
+      ],
+      "correct": "d",
+      "explanation": "The archive tier has the lowest storage cost and the highest access cost. Data is offline and must be rehydrated before it can be read, which can take hours.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a19", "domain": "arch", "type": "yesno",
+      "stem": "For each of the following statements about blob access tiers, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "The hot tier is optimized for data that is accessed frequently." },
+        { "id": "s2", "text": "Data in the archive tier can be read immediately, without rehydration." },
+        { "id": "s3", "text": "The cool tier is intended for data that is stored for at least 30 days and accessed infrequently." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Hot is for frequent access. Cool is for infrequently accessed data kept for at least 30 days. Archive data is offline and must be rehydrated to an online tier before it can be read.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a20", "domain": "arch", "type": "single",
+      "stem": "A storage account must keep data available if an entire Azure region becomes unavailable. Reading from the secondary region is not required.\n\nWhich redundancy option meets the requirement at the lowest cost?",
+      "options": [
+        { "id": "a", "text": "Locally redundant storage (LRS)" },
+        { "id": "b", "text": "Zone-redundant storage (ZRS)" },
+        { "id": "c", "text": "Geo-redundant storage (GRS)" },
+        { "id": "d", "text": "Read-access geo-zone-redundant storage (RA-GZRS)" }
+      ],
+      "correct": "c",
+      "explanation": "GRS copies data to a secondary region, protecting against a regional outage. LRS and ZRS keep data in one region. RA-GZRS also protects against a regional outage but costs more and adds read access that is not needed.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a21", "domain": "arch", "type": "match",
+      "stem": "You need to identify the redundancy option that matches each description.\n\nWhich option should you identify for each description?",
+      "choices": [
+        { "id": "lrs", "text": "LRS" },
+        { "id": "zrs", "text": "ZRS" },
+        { "id": "grs", "text": "GRS" },
+        { "id": "ragrs", "text": "RA-GRS" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Three copies in a single datacenter in the primary region." },
+        { "id": "t2", "text": "Copies across three availability zones in the primary region." },
+        { "id": "t3", "text": "Copies in a secondary region, with read access to the secondary copy at any time." }
+      ],
+      "map": { "t1": "lrs", "t2": "zrs", "t3": "ragrs" },
+      "explanation": "LRS replicates three times within one datacenter. ZRS replicates across three availability zones. RA-GRS replicates to a secondary region and allows reads from it.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a22", "domain": "arch", "type": "match",
+      "stem": "You need to move data into Azure. Which tool should you use for each requirement?",
+      "choices": [
+        { "id": "azcopy", "text": "AzCopy" },
+        { "id": "explorer", "text": "Azure Storage Explorer" },
+        { "id": "sync", "text": "Azure File Sync" },
+        { "id": "databox", "text": "Azure Data Box" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "Copy blobs from a script by using a command-line tool." },
+        { "id": "t2", "text": "Manage storage account contents with a graphical desktop app." },
+        { "id": "t3", "text": "Keep a Windows file server in sync with an Azure file share, with local caching." },
+        { "id": "t4", "text": "Ship 70 TB of data to Azure on a physical device because the network is too slow." }
+      ],
+      "map": { "t1": "azcopy", "t2": "explorer", "t3": "sync", "t4": "databox" },
+      "explanation": "AzCopy is a command-line copy tool. Storage Explorer is a graphical app. Azure File Sync caches Azure file shares on Windows Server. Data Box is a physical appliance for offline transfer of large data sets.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a23", "domain": "arch", "type": "single",
+      "stem": "Your company plans to migrate 200 on-premises servers to Azure. You need a service that discovers the servers, assesses them for Azure readiness and helps with the migration.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Migrate" },
+        { "id": "b", "text": "Azure Data Box" },
+        { "id": "c", "text": "Azure Advisor" },
+        { "id": "d", "text": "Azure Arc" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Migrate is a central hub for discovering, assessing and migrating on-premises workloads to Azure.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/"
+    },
+    {
+      "ref": "a24", "domain": "arch", "type": "single",
+      "stem": "Your company has a legacy application that requires Kerberos authentication and Group Policy. You want to move it to Azure without deploying and managing domain controllers.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Microsoft Entra Domain Services" },
+        { "id": "b", "text": "Microsoft Entra Conditional Access" },
+        { "id": "c", "text": "Azure role-based access control" },
+        { "id": "d", "text": "Microsoft Defender for Cloud" }
+      ],
+      "correct": "a",
+      "explanation": "Microsoft Entra Domain Services provides managed domain services such as domain join, Group Policy, LDAP and Kerberos/NTLM authentication, without you deploying domain controllers.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a25", "domain": "arch", "type": "single",
+      "stem": "Users must prove their identity with a password and with a code from the Microsoft Authenticator app when they sign in.\n\nWhich security feature does this describe?",
+      "options": [
+        { "id": "a", "text": "Single sign-on (SSO)" },
+        { "id": "b", "text": "Multifactor authentication (MFA)" },
+        { "id": "c", "text": "Role-based access control (RBAC)" },
+        { "id": "d", "text": "Resource locks" }
+      ],
+      "correct": "b",
+      "explanation": "Multifactor authentication requires two or more kinds of evidence: something you know (password), something you have (phone or app) or something you are (biometrics).",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a26", "domain": "arch", "type": "yesno",
+      "stem": "For each of the following statements about authentication, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Single sign-on lets a user sign in once and use that identity to access multiple applications." },
+        { "id": "s2", "text": "Windows Hello for Business is an example of a passwordless authentication method." },
+        { "id": "s3", "text": "Multifactor authentication uses two passwords instead of one." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "SSO uses one identity for many apps. Windows Hello for Business, the Microsoft Authenticator app and FIDO2 keys are passwordless methods. MFA needs two different kinds of factor, not two passwords.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a27", "domain": "arch", "type": "single",
+      "stem": "You need to allow employees of a partner company to sign in to one of your applications with their own work accounts, without creating new accounts for them in your directory.\n\nWhich feature should you use?",
+      "options": [
+        { "id": "a", "text": "Microsoft Entra B2B collaboration (external identities)" },
+        { "id": "b", "text": "Microsoft Entra Domain Services" },
+        { "id": "c", "text": "Azure Policy" },
+        { "id": "d", "text": "Resource locks" }
+      ],
+      "correct": "a",
+      "explanation": "External identities, such as B2B collaboration, let people outside your organization use their own credentials to access your apps and resources.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a28", "domain": "arch", "type": "single",
+      "stem": "You need users to complete multifactor authentication only when they sign in from outside the corporate network, and you need to block sign-ins from certain countries.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Microsoft Entra Conditional Access" },
+        { "id": "b", "text": "Azure role-based access control" },
+        { "id": "c", "text": "Network security groups" },
+        { "id": "d", "text": "Azure Advisor" }
+      ],
+      "correct": "a",
+      "explanation": "Conditional Access evaluates signals such as user, location, device and application, and then decides to allow access, require MFA or block access.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a29", "domain": "arch", "type": "single",
+      "stem": "A support engineer must be able to view all the resources in a subscription but must not be able to change anything.\n\nWhich built-in role should you assign at the subscription scope?",
+      "options": [
+        { "id": "a", "text": "Owner" },
+        { "id": "b", "text": "Contributor" },
+        { "id": "c", "text": "Reader" },
+        { "id": "d", "text": "User Access Administrator" }
+      ],
+      "correct": "c",
+      "explanation": "Reader can view everything but cannot make changes. Contributor can manage resources but not grant access. Owner can do everything, including granting access.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a30", "domain": "arch", "type": "yesno",
+      "stem": "For each of the following statements about Azure role-based access control (RBAC), select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "A role assigned at a resource group scope applies to the resources in that resource group." },
+        { "id": "s2", "text": "RBAC roles can be assigned at the management group scope." },
+        { "id": "s3", "text": "RBAC is used to define rules such as 'all resources must be in West Europe'." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "RBAC assignments at a scope are inherited by child scopes, and can be made at management group, subscription, resource group or resource scope. Rules about how resources are configured, such as allowed locations, are Azure Policy, not RBAC.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a31", "domain": "arch", "type": "multi",
+      "stem": "Your security team is adopting the Zero Trust model.\n\nWhich three principles are part of Zero Trust? Each correct answer presents a complete solution.",
+      "options": [
+        { "id": "a", "text": "Verify explicitly" },
+        { "id": "b", "text": "Use least privilege access" },
+        { "id": "c", "text": "Assume breach" },
+        { "id": "d", "text": "Trust every device on the corporate network" },
+        { "id": "e", "text": "Grant administrators permanent full access" }
+      ],
+      "correct": ["a", "b", "c"],
+      "explanation": "Zero Trust rests on three principles: verify explicitly, use least privilege access, and assume breach. It does not trust a request because it comes from inside the network.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a32", "domain": "arch", "type": "single",
+      "stem": "In the defense-in-depth model, which layer focuses on limiting communication between resources by using segmentation and access controls such as network security groups?",
+      "options": [
+        { "id": "a", "text": "Physical security" },
+        { "id": "b", "text": "Network" },
+        { "id": "c", "text": "Data" },
+        { "id": "d", "text": "Application" }
+      ],
+      "correct": "b",
+      "explanation": "The network layer limits communication between resources through segmentation and access controls. The perimeter layer protects against network-based attacks such as DDoS.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "a33", "domain": "arch", "type": "single",
+      "stem": "You need a service that continuously assesses the security posture of your Azure, on-premises and other cloud resources, gives a secure score, and recommends how to fix weaknesses.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Microsoft Defender for Cloud" },
+        { "id": "b", "text": "Azure Service Health" },
+        { "id": "c", "text": "Azure Cost Management" },
+        { "id": "d", "text": "Azure Arc" }
+      ],
+      "correct": "a",
+      "explanation": "Microsoft Defender for Cloud provides security posture management (including the secure score and recommendations) and threat protection for Azure, hybrid and multicloud workloads.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/"
+    },
+    {
+      "ref": "g01", "domain": "gov", "type": "multi",
+      "stem": "You are estimating the monthly cost of an Azure deployment.\n\nWhich two factors affect the cost? Each correct answer presents a complete solution.",
+      "options": [
+        { "id": "a", "text": "The Azure region where the resources are deployed" },
+        { "id": "b", "text": "The amount of outbound data transfer from Azure" },
+        { "id": "c", "text": "The number of resource groups you create" },
+        { "id": "d", "text": "The number of tags applied to resources" }
+      ],
+      "correct": ["a", "b"],
+      "explanation": "Cost depends on factors such as resource type, consumption, region, and network traffic (outbound/egress data). Resource groups and tags are free.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
+    },
+    {
+      "ref": "g02", "domain": "gov", "type": "yesno",
+      "stem": "For each of the following statements about Azure costs, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Data transferred into Azure datacenters (ingress) is generally free." },
+        { "id": "s2", "text": "The same virtual machine size can cost different amounts in different regions." },
+        { "id": "s3", "text": "Creating additional resource groups increases your monthly bill." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Inbound data transfer is generally free, while outbound transfer is charged. Prices vary by region. Resource groups have no cost.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
+    },
+    {
+      "ref": "g03", "domain": "gov", "type": "single",
+      "stem": "Before you deploy anything, you need to estimate the monthly cost of three virtual machines, a storage account and a SQL database in Azure.\n\nWhich tool should you use?",
+      "options": [
+        { "id": "a", "text": "The Azure pricing calculator" },
+        { "id": "b", "text": "Azure Advisor" },
+        { "id": "c", "text": "Azure Service Health" },
+        { "id": "d", "text": "Azure Monitor" }
+      ],
+      "correct": "a",
+      "explanation": "The pricing calculator estimates the cost of Azure services before you provision them. Cost Management analyses spending on resources you already have.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
+    },
+    {
+      "ref": "g04", "domain": "gov", "type": "single",
+      "stem": "Your company wants to receive an email when the monthly spending in a subscription reaches 80 percent of an agreed amount.\n\nWhat should you configure?",
+      "options": [
+        { "id": "a", "text": "A budget in Azure Cost Management" },
+        { "id": "b", "text": "A resource lock" },
+        { "id": "c", "text": "An Azure Policy initiative" },
+        { "id": "d", "text": "A management group" }
+      ],
+      "correct": "a",
+      "explanation": "Budgets in Cost Management set a spending threshold and send alerts when spending reaches the percentages you choose.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
+    },
+    {
+      "ref": "g05", "domain": "gov", "type": "single",
+      "stem": "The finance team needs to report Azure costs by department and by project. Resources for several departments share the same resource groups.\n\nWhat should you use to organize the resources for this reporting?",
+      "options": [
+        { "id": "a", "text": "Tags" },
+        { "id": "b", "text": "Resource locks" },
+        { "id": "c", "text": "Availability zones" },
+        { "id": "d", "text": "Network security groups" }
+      ],
+      "correct": "a",
+      "explanation": "Tags are name-value pairs, such as Department = Finance, that you can apply to resources and use to filter and group costs.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
+    },
+    {
+      "ref": "g06", "domain": "gov", "type": "yesno",
+      "stem": "For each of the following statements about tags, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "A tag is a name-value pair." },
+        { "id": "s2", "text": "Resources automatically inherit the tags of their resource group." },
+        { "id": "s3", "text": "Azure Policy can be used to require that a tag is added to new resources." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Tags are name-value pairs. They are not inherited by default, but Azure Policy can require tags or copy them from the resource group.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/"
+    },
+    {
+      "ref": "g07", "domain": "gov", "type": "single",
+      "stem": "Your company must ensure that virtual machines can be created only in the West Europe and North Europe regions. Attempts to create them anywhere else must be blocked.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Policy" },
+        { "id": "b", "text": "Azure role-based access control" },
+        { "id": "c", "text": "Resource locks" },
+        { "id": "d", "text": "Azure Advisor" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Policy enforces rules on resource properties, such as allowed locations, and can deny non-compliant deployments. RBAC controls who can act, not what configurations are allowed.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "g08", "domain": "gov", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "To control which actions a user can perform on resources, use [[s1]]. To control which resource configurations are allowed, use [[s2]].",
+      "slots": {
+        "s1": { "options": ["Azure role-based access control", "Azure Policy", "resource tags", "Azure Advisor"] },
+        "s2": { "options": ["Azure role-based access control", "Azure Policy", "Azure Monitor", "Microsoft Purview"] }
+      },
+      "map": { "s1": "Azure role-based access control", "s2": "Azure Policy" },
+      "explanation": "RBAC answers 'who can do what'. Azure Policy answers 'which configurations are allowed'.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "g09", "domain": "gov", "type": "single",
+      "stem": "Administrators must be prevented from accidentally deleting a production storage account, but they must still be able to change its settings.\n\nWhich lock type should you apply?",
+      "options": [
+        { "id": "a", "text": "Delete (CanNotDelete)" },
+        { "id": "b", "text": "ReadOnly" },
+        { "id": "c", "text": "A Reader role assignment" },
+        { "id": "d", "text": "A tag named DoNotDelete" }
+      ],
+      "correct": "a",
+      "explanation": "A Delete lock lets authorized users read and modify a resource but not delete it. A ReadOnly lock would block changes as well. A tag does not enforce anything.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "g10", "domain": "gov", "type": "yesno",
+      "stem": "For each of the following statements about resource locks, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "A lock applied to a resource group also applies to the resources in that group." },
+        { "id": "s2", "text": "A user with the Owner role can delete a locked resource without first removing the lock." },
+        { "id": "s3", "text": "A ReadOnly lock prevents changes to a resource." }
+      ],
+      "values": { "s1": true, "s2": false, "s3": true },
+      "explanation": "Locks are inherited by child resources. Locks apply to everyone, including Owners; the lock must be removed first. ReadOnly prevents changes and deletion.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "g11", "domain": "gov", "type": "single",
+      "stem": "Your company needs a unified view of where its data is stored across on-premises, multicloud and SaaS sources, and it needs to classify sensitive data and manage compliance risk.\n\nWhich service should you use?",
+      "options": [
+        { "id": "a", "text": "Microsoft Purview" },
+        { "id": "b", "text": "Azure Arc" },
+        { "id": "c", "text": "Azure Monitor" },
+        { "id": "d", "text": "Azure Policy" }
+      ],
+      "correct": "a",
+      "explanation": "Microsoft Purview is a family of data governance, risk and compliance solutions that gives a unified view of your data estate.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "g12", "domain": "gov", "type": "single",
+      "stem": "You need to run Azure CLI commands from a browser without installing anything on your computer. The session must already be authenticated to your Azure account.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Cloud Shell" },
+        { "id": "b", "text": "Azure Arc" },
+        { "id": "c", "text": "Azure Storage Explorer" },
+        { "id": "d", "text": "Azure Advisor" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Cloud Shell is a browser-based shell with Bash or PowerShell, the Azure CLI and Azure PowerShell already installed, and it is authenticated with your Azure credentials.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/"
+    },
+    {
+      "ref": "g13", "domain": "gov", "type": "yesno",
+      "stem": "For each of the following statements, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "Azure PowerShell can be installed on Windows, Linux and macOS." },
+        { "id": "s2", "text": "The Azure portal can be customized with dashboards." },
+        { "id": "s3", "text": "The Azure CLI can be used only from Azure Cloud Shell." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "Azure PowerShell and the Azure CLI are cross-platform and can be installed locally or used in Cloud Shell. The portal supports custom dashboards.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/"
+    },
+    {
+      "ref": "g14", "domain": "gov", "type": "single",
+      "stem": "Your company has servers in its own datacenter and in another cloud provider. You need to manage and apply Azure Policy to those servers from Azure.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Arc" },
+        { "id": "b", "text": "Azure Migrate" },
+        { "id": "c", "text": "Azure Virtual Desktop" },
+        { "id": "d", "text": "Azure ExpressRoute" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Arc extends Azure management, including Azure Policy, RBAC and monitoring, to servers, Kubernetes clusters and data services running outside Azure.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/"
+    },
+    {
+      "ref": "g15", "domain": "gov", "type": "single",
+      "stem": "You need to deploy the same set of resources to development, test and production environments in a repeatable way, with the configuration kept in source control.\n\nWhat should you use?",
+      "options": [
+        { "id": "a", "text": "Infrastructure as code, such as ARM templates or Bicep files" },
+        { "id": "b", "text": "Manual deployment in the Azure portal" },
+        { "id": "c", "text": "Azure Advisor recommendations" },
+        { "id": "d", "text": "Resource locks" }
+      ],
+      "correct": "a",
+      "explanation": "Infrastructure as code describes infrastructure in files that can be versioned and deployed repeatedly with the same result.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/"
+    },
+    {
+      "ref": "g16", "domain": "gov", "type": "yesno",
+      "stem": "For each of the following statements about Azure Resource Manager (ARM) templates, select Yes if the statement is true. Otherwise, select No.",
+      "statements": [
+        { "id": "s1", "text": "ARM templates use a declarative syntax: you describe what to deploy, not the commands to deploy it." },
+        { "id": "s2", "text": "Deploying the same ARM template several times gives the same result." },
+        { "id": "s3", "text": "Requests made in the Azure portal bypass Azure Resource Manager." }
+      ],
+      "values": { "s1": true, "s2": true, "s3": false },
+      "explanation": "ARM templates are declarative and idempotent. Every request, whether from the portal, CLI, PowerShell, REST API or SDKs, goes through Azure Resource Manager.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/"
+    },
+    {
+      "ref": "g17", "domain": "gov", "type": "single",
+      "stem": "You need personalized recommendations that help you reduce costs and improve the reliability, security and performance of your existing Azure resources.\n\nWhich service should you use?",
+      "options": [
+        { "id": "a", "text": "Azure Advisor" },
+        { "id": "b", "text": "Azure Service Health" },
+        { "id": "c", "text": "The Azure pricing calculator" },
+        { "id": "d", "text": "Microsoft Purview" }
+      ],
+      "correct": "a",
+      "explanation": "Azure Advisor analyses your resources and gives recommendations in five categories: reliability, security, performance, operational excellence and cost.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/"
+    },
+    {
+      "ref": "g18", "domain": "gov", "type": "match",
+      "stem": "You need to identify which part of Azure Service Health to use for each requirement.\n\nWhich part should you use for each requirement?",
+      "choices": [
+        { "id": "status", "text": "Azure status" },
+        { "id": "service", "text": "Service health" },
+        { "id": "resource", "text": "Resource health" }
+      ],
+      "targets": [
+        { "id": "t1", "text": "See a global view of the health of all Azure services in all regions." },
+        { "id": "t2", "text": "Be notified about outages and planned maintenance that affect the services and regions you use." },
+        { "id": "t3", "text": "Check whether one specific virtual machine is available." }
+      ],
+      "map": { "t1": "status", "t2": "service", "t3": "resource" },
+      "explanation": "Azure status is the global view. Service health is personalized to the services and regions you use. Resource health covers your individual resources.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/"
+    },
+    {
+      "ref": "g19", "domain": "gov", "type": "single",
+      "stem": "Developers need to monitor the performance of a web application, including response times, failure rates and user activity.\n\nWhich feature should they use?",
+      "options": [
+        { "id": "a", "text": "Azure Monitor Application Insights" },
+        { "id": "b", "text": "Azure Advisor" },
+        { "id": "c", "text": "Azure Service Health" },
+        { "id": "d", "text": "Microsoft Defender for Cloud" }
+      ],
+      "correct": "a",
+      "explanation": "Application Insights, part of Azure Monitor, is an application performance monitoring service that tracks requests, response times, failures, dependencies and usage.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/"
+    },
+    {
+      "ref": "g20", "domain": "gov", "type": "dropdown",
+      "stem": "Complete the sentence by selecting the correct options.",
+      "template": "In Azure Monitor, you write queries against collected log data by using [[s1]], and you get notified when a metric crosses a threshold by creating [[s2]].",
+      "slots": {
+        "s1": { "options": ["Log Analytics", "Azure Advisor", "Azure Arc", "Service Health"] },
+        "s2": { "options": ["an alert rule", "a resource lock", "a tag", "a budget"] }
+      },
+      "map": { "s1": "Log Analytics", "s2": "an alert rule" },
+      "explanation": "Log Analytics is the tool for writing and running log queries (in KQL). Azure Monitor alert rules notify you or take action when conditions are met.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/"
+    },
+    {
+      "ref": "s1-1", "domain": "gov", "type": "solution", "set": "lock-rg", "order": 1,
+      "goal": "Your company has an Azure subscription that contains a resource group named RG1. RG1 contains production resources.\n\nYou need to ensure that no one, including users who have the Owner role, can delete the resources in RG1. Users must still be able to change the settings of the resources.",
+      "stem": "You apply a ReadOnly lock to RG1.",
+      "correct": "no",
+      "explanation": "A ReadOnly lock prevents deletion but also prevents changes to the resources, so the requirement that users can still change settings is not met.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "s1-2", "domain": "gov", "type": "solution", "set": "lock-rg", "order": 2,
+      "goal": "Your company has an Azure subscription that contains a resource group named RG1. RG1 contains production resources.\n\nYou need to ensure that no one, including users who have the Owner role, can delete the resources in RG1. Users must still be able to change the settings of the resources.",
+      "stem": "You apply a Delete (CanNotDelete) lock to RG1.",
+      "correct": "yes",
+      "explanation": "A Delete lock on the resource group is inherited by its resources. Everyone, including Owners, can modify the resources but cannot delete them until the lock is removed.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "s1-3", "domain": "gov", "type": "solution", "set": "lock-rg", "order": 3,
+      "goal": "Your company has an Azure subscription that contains a resource group named RG1. RG1 contains production resources.\n\nYou need to ensure that no one, including users who have the Owner role, can delete the resources in RG1. Users must still be able to change the settings of the resources.",
+      "stem": "You assign the Contributor role to all the users for RG1.",
+      "correct": "no",
+      "explanation": "Contributors can delete resources, and users who already have the Owner role keep their permissions. A role assignment does not stop deletion; a Delete lock does.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/"
+    },
+    {
+      "ref": "s2-1", "domain": "arch", "type": "solution", "set": "web-host", "order": 1,
+      "goal": "Your company plans to move an ASP.NET web application to Azure.\n\nYou need to recommend a hosting option that supports autoscaling and that does not require your team to manage or patch an operating system.",
+      "stem": "You recommend Azure Virtual Machines.",
+      "correct": "no",
+      "explanation": "Virtual machines are IaaS. Your team would have to manage and patch the operating system.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "s2-2", "domain": "arch", "type": "solution", "set": "web-host", "order": 2,
+      "goal": "Your company plans to move an ASP.NET web application to Azure.\n\nYou need to recommend a hosting option that supports autoscaling and that does not require your team to manage or patch an operating system.",
+      "stem": "You recommend Azure App Service.",
+      "correct": "yes",
+      "explanation": "App Service is a PaaS offering for web apps. Microsoft manages the operating system and infrastructure, and App Service supports autoscaling.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    },
+    {
+      "ref": "s2-3", "domain": "arch", "type": "solution", "set": "web-host", "order": 3,
+      "goal": "Your company plans to move an ASP.NET web application to Azure.\n\nYou need to recommend a hosting option that supports autoscaling and that does not require your team to manage or patch an operating system.",
+      "stem": "You recommend Azure Virtual Desktop.",
+      "correct": "no",
+      "explanation": "Azure Virtual Desktop delivers desktops and apps to users; it is not a web application hosting service.",
+      "reference": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/"
+    }
+  ]
+}
