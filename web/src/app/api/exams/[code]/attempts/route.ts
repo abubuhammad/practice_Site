@@ -1,6 +1,7 @@
 import { sql } from "@/lib/db";
 import { apiUser, handle, HttpError, json, sameOrigin } from "@/lib/http";
 import { expireIfDue, getExam, type AttemptRow } from "@/lib/attempts";
+import { assertCanStart } from "@/lib/billing";
 
 /** Registers the candidate for an exam session (check-in). Resumes an open session if there is one. */
 export const POST = handle(async (req: Request, ctx: RouteContext<"/api/exams/[code]/attempts">) => {
@@ -22,6 +23,7 @@ export const POST = handle(async (req: Request, ctx: RouteContext<"/api/exams/[c
         if (Number(a.exam_id) === exam.id) return { attemptId: a.id, resumed: true };
         throw new HttpError(409, `You already have an exam in progress (${examRow.code}). Finish it first.`);
       }
+      await assertCanStart(tx, user.id);
       const [a] = await tx<{ id: number }[]>`
         insert into attempts (user_id, exam_id) values (${user.id}, ${exam.id}) returning id::int`;
       return { attemptId: a.id, resumed: false };

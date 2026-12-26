@@ -17,6 +17,10 @@ export function StartExamButton({ code }: { code: string }) {
           setError("");
           const res = await fetch(`/api/exams/${encodeURIComponent(code)}/attempts`, { method: "POST" });
           const data = await res.json().catch(() => ({}));
+          if (res.status === 402) {
+            router.push("/pricing?reason=free_used");
+            return;
+          }
           if (!res.ok) {
             setError(data.error || "Could not start the exam.");
             setBusy(false);

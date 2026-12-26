@@ -47,6 +47,16 @@ On Vercel, set the project's root directory to `web`. Environment variables:
 - `DIRECT_URL`: the direct connection, used by the migrate and seed scripts
 - `SESSION_SECRET`, `ADMIN_EMAILS`
 - `DB_POOL_SIZE` (optional, default 3)
+- `PAYSTACK_SECRET_KEY`: Paystack secret key (test key `sk_test_…` while testing, live key `sk_live_…` to take real money). Without it, the paid plans show an error and only the free exam works.
+- `PRICE_MONTHLY_NGN`, `PRICE_LIFETIME_NGN` (optional; default 7500 and 20000)
+- `PAYSTACK_MONTHLY_PLAN` (optional): a Paystack plan code. If unset, the site finds or creates a monthly plan named "Arodonna Exam Simulator Monthly" at the monthly price.
+- `APP_URL` (optional): the public address, used for Paystack's return link. Defaults to the address of the request.
+
+## Payments
+
+Every account gets one free exam (an exam counts once its clock starts). After that, candidates need a monthly subscription (renews by card through a Paystack plan) or lifetime access (one payment). Admins can give or remove access on the Users page.
+
+In the Paystack dashboard, set the webhook URL to `https://<your site>/api/paystack/webhook`. Renewals, cancellations and failed renewal payments arrive there. The payment tests (`tests/e2e-billing.test.mjs`) run against a mock Paystack; see the comment at the top of that file.
 
 ## Adding or editing questions
 

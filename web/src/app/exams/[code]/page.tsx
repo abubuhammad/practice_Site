@@ -4,11 +4,18 @@ import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 import { StartExamButton } from "@/components/StartExamButton";
 import { currentUser } from "@/lib/auth";
 import { examByCode, LEVEL_LABEL } from "@/lib/queries";
+import { getAccess } from "@/lib/billing";
+import { sql } from "@/lib/db";
 
 export default async function ExamPage({ params }: PageProps<"/exams/[code]">) {
   const { code } = await params;
   const [exam, user] = await Promise.all([examByCode(code), currentUser()]);
   if (!exam || (!exam.published && user?.role !== "admin")) notFound();
+  const access = user ? await getAccess(sql, user.id) : null;
+  const [open] = user
+    ? await sql<{ id: number }[]>`
+        select id::int from attempts where user_id = ${user.id} and status in ('checkin', 'in_progress') limit 1`
+    : [];
 
   return (
     <>
@@ -88,8 +95,20 @@ export default async function ExamPage({ params }: PageProps<"/exams/[code]">) {
               Use a laptop or desktop with a single screen, a current Chrome, Edge or Firefox, and a stable connection. Phones
               and tablets are not supported.
             </p>
-            {user ? (
-              <StartExamButton code={exam.code} />
+            {user && (open || access?.canStart) ? (
+              <>
+                {!open && access?.kind === "free" && (
+                  <p className="rounded-md bg-wash p-2 text-xs">This will use your free exam.</p>
+                )}
+                <StartExamButton code={exam.code} />
+              </>
+            ) : user ? (
+              <div className="space-y-3">
+                <p className="text-sm">You have used your free exam. Subscribe or buy lifetime access to take this exam.</p>
+                <Link href="/pricing" className="btn-primary w-full py-2.5">
+                  See plans
+                </Link>
+              </div>
             ) : (
               <Link href={`/login?next=/exams/${exam.code.toLowerCase()}`} className="btn-primary w-full py-2.5">
                 Sign in to start

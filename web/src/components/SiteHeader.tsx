@@ -15,6 +15,9 @@ export async function SiteHeader() {
           <Link href="/#exams" className="hover:text-brand">
             Exams
           </Link>
+          <Link href="/pricing" className="hover:text-brand">
+            Pricing
+          </Link>
           {user ? (
             <>
               <Link href="/dashboard" className="hover:text-brand">
@@ -25,7 +28,9 @@ export async function SiteHeader() {
                   Admin
                 </Link>
               )}
-              <span className="hidden text-muted sm:inline">{user.name}</span>
+              <Link href="/account" className="hidden text-muted hover:text-brand sm:inline">
+                {user.name}
+              </Link>
               <LogoutButton />
             </>
           ) : (

@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
 import { listExams, STATUS_LABEL } from "@/lib/queries";
+import { naira } from "@/lib/access";
 
 export default async function AdminHome() {
-  const [exams, [stats], recent] = await Promise.all([
+  const [exams, [stats], recent, [money]] = await Promise.all([
     listExams(true),
     sql<{ users: number; attempts: number; finished: number; passed: number; revoked: number }[]>`
       select (select count(*)::int from users) as users,
@@ -16,17 +17,25 @@ export default async function AdminHome() {
       select a.id::int, u.name, u.email, e.code, a.status, a.score, a.passed, a.strikes, a.created_at
       from attempts a join users u on u.id = a.user_id join exams e on e.id = a.exam_id
       order by a.created_at desc limit 30`,
+    sql<{ revenue: number; month: number; paying: number }[]>`
+      select coalesce(sum(amount_kobo) filter (where status = 'success'), 0)::bigint / 100 as revenue,
+             coalesce(sum(amount_kobo) filter (where status = 'success' and paid_at > now() - interval '30 days'), 0)::bigint / 100 as month,
+             (select count(*)::int from users where access_lifetime or access_until > now()) as paying
+      from payments`,
   ]);
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 sm:grid-cols-5">
+      <div className="grid gap-4 sm:grid-cols-4">
         {[
           ["Candidates", stats.users],
           ["Exam sessions", stats.attempts],
           ["Scored", stats.finished],
           ["Pass rate", stats.finished ? `${Math.round((stats.passed / stats.finished) * 100)}%` : "—"],
           ["Revoked", stats.revoked],
+          ["Active plans", money.paying],
+          ["Revenue, last 30 days", naira(Number(money.month))],
+          ["Revenue, all time", naira(Number(money.revenue))],
         ].map(([label, value]) => (
           <div key={label as string} className="card p-4">
             <p className="text-xs text-muted">{label}</p>

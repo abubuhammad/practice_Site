@@ -20,6 +20,9 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link href="/admin/users" className="hover:text-brand">
             Users
           </Link>
+          <Link href="/admin/payments" className="hover:text-brand">
+            Payments
+          </Link>
         </nav>
       </div>
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8">{children}</main>

@@ -176,6 +176,7 @@ function Moved({ onTakeOver }: { onTakeOver: () => void }) {
 type Call = <T = Record<string, unknown>>(path: string, body?: unknown) => Promise<T>;
 
 function CheckinFlow({ state, setState, call }: { state: AttemptState; setState: (s: AttemptState) => void; call: Call }) {
+  const router = useRouter();
   const { exam, attempt } = state;
   const done = attempt.checkin as Record<string, unknown>;
   const step = ["system", "workspace", "rules", "agreement"].findIndex((k) => !done[k]);
@@ -234,6 +235,11 @@ function CheckinFlow({ state, setState, call }: { state: AttemptState; setState:
             try {
               setState(await call<AttemptState>("start"));
             } catch (e) {
+              if ((e as ApiError).code === "payment_required") {
+                await exitFullscreen();
+                router.push("/pricing?reason=free_used");
+                return;
+              }
               setError((e as Error).message);
               setBusy(false);
             }
