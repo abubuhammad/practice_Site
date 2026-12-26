@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+// Every page shows live data or depends on who is signed in: render on request, never at build time.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {
     default: "Arodonna Exam Simulator — practise the real exam experience",
