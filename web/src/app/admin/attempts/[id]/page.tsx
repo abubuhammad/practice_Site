@@ -1,9 +1,11 @@
+import { requireAdminPage } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { ScoreReport } from "@/components/ScoreReport";
 import { sql } from "@/lib/db";
 import { loadReport } from "@/lib/report";
 
 export default async function AdminAttempt({ params }: PageProps<"/admin/attempts/[id]">) {
+  await requireAdminPage(); // before any query (see users/page.tsx)
   const { id } = await params;
   const attemptId = Number(id);
   if (!Number.isInteger(attemptId)) notFound();

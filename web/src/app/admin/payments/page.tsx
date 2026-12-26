@@ -1,3 +1,4 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { naira } from "@/lib/access";
 import { PAYMENT_KIND_LABEL } from "@/lib/billing";
@@ -5,6 +6,7 @@ import { sql } from "@/lib/db";
 import { paymentsEnabled } from "@/lib/paystack";
 
 export default async function AdminPayments() {
+  await requireAdminPage(); // before any query (see users/page.tsx)
   const rows = await sql<
     { id: number; user_id: number; name: string; email: string; reference: string; kind: string; amount_kobo: number; status: string; channel: string | null; paid_at: Date | null; created_at: Date }[]
   >`

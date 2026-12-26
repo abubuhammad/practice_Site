@@ -1,9 +1,11 @@
+import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import { sql } from "@/lib/db";
 import { listExams, STATUS_LABEL } from "@/lib/queries";
 import { naira } from "@/lib/access";
 
 export default async function AdminHome() {
+  await requireAdminPage(); // before any query (see users/page.tsx)
   const [exams, [stats], recent, [money]] = await Promise.all([
     listExams(true),
     sql<{ users: number; attempts: number; finished: number; passed: number; revoked: number }[]>`

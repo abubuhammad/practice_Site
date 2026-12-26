@@ -1,9 +1,11 @@
+import { requireAdminPage } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import { ExamEditor } from "@/components/admin/ExamEditor";
 import { examAsContent, examRowByCode } from "@/lib/admin";
 import { sql } from "@/lib/db";
 
 export default async function AdminExam({ params }: PageProps<"/admin/exams/[code]">) {
+  await requireAdminPage(); // before any query (see users/page.tsx)
   const { code } = await params;
   const [content, row] = await Promise.all([examAsContent(code), examRowByCode(code)]);
   if (!content || !row) notFound();

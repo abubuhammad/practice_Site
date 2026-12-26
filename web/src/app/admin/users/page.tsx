@@ -1,11 +1,12 @@
 import { AccessControl } from "@/components/admin/AccessControl";
 import { RoleToggle } from "@/components/admin/RoleToggle";
 import { accessFor } from "@/lib/access";
-import { currentUser } from "@/lib/auth";
+import { requireAdminPage } from "@/lib/auth";
 import { sql } from "@/lib/db";
 
 export default async function AdminUsers() {
-  const me = await currentUser();
+  // check here too, before any query: a redirect from the layout alone left the response hanging
+  const me = await requireAdminPage();
   const users = await sql<{ id: number; name: string; email: string; role: string; created_at: Date; attempts: number; best: number | null; access_lifetime: boolean; access_until: Date | null; subscription_status: string | null; started: number }[]>`
     select u.id::int, u.name, u.email, u.role, u.created_at,
            count(a.id)::int as attempts, max(a.score) as best,
